@@ -1,0 +1,80 @@
+@import '@/styles/typography.less';
+
+.iTree {
+  :global {
+    /* 统一隐藏 antd 默认勾 */
+    .ant-tree-checkbox-inner::after {
+      display: none !important;
+    }
+
+    /* 尺寸对齐 ICheckbox regular(16px) */
+    .ant-tree-checkbox,
+    .ant-tree-checkbox .ant-tree-checkbox-inner {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* 未选中默认边框色（antd 默认会用 token，这里对齐组件库变量） */
+    .ant-tree-checkbox .ant-tree-checkbox-inner {
+      border-color: var(--schemes-outlines-outline);
+    }
+
+    /* 选中态：用自定义图标 */
+    .ant-tree-checkbox-checked .ant-tree-checkbox-inner {
+      border: none;
+      padding: 2px;
+      background-color: var(--schemes-primary-primary);
+      background-image: url('@/assets/svgs/checkBoxCheckedIcon.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 12px 12px;
+      transition:
+        background-color 0.3s,
+        background-image 0.3s;
+    }
+
+    /* 半选态：白色横线（覆盖上方的 ::after 隐藏规则） */
+    .ant-tree-checkbox-indeterminate .ant-tree-checkbox-inner {
+      border: none;
+      padding: 2px;
+      background-color: var(--schemes-primary-primary);
+      background-image: url('@/assets/svgs/checkBoxMinusIcon.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 12px 12px;
+    }
+
+    /* 未选中禁用 */
+    .ant-tree-checkbox-disabled .ant-tree-checkbox-inner {
+      background-color: var(--schemes-background-background);
+      border-color: var(--schemes-outlines-outline-variant);
+    }
+
+    /* 选中禁用 / 半选禁用 */
+    .ant-tree-checkbox-checked.ant-tree-checkbox-disabled .ant-tree-checkbox-inner,
+    .ant-tree-checkbox-indeterminate.ant-tree-checkbox-disabled .ant-tree-checkbox-inner {
+      background-color: var(--schemes-primary-primary-2);
+      border-color: var(--schemes-primary-primary-2);
+      background-image: url('@/assets/svgs/checkBoxMinusIcon.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 12px 12px;
+    }
+
+    /* hover（排除禁用） */
+    .ant-tree-checkbox:not(.ant-tree-checkbox-checked):not(.ant-tree-checkbox-indeterminate):not(
+        .ant-tree-checkbox-disabled
+      ):hover
+      .ant-tree-checkbox-inner {
+      background-color: var(--schemes-state-layers-primary-16);
+    }
+
+    .ant-tree-checkbox-checked:not(.ant-tree-checkbox-disabled):hover .ant-tree-checkbox-inner,
+    .ant-tree-checkbox-indeterminate:not(.ant-tree-checkbox-disabled):hover
+      .ant-tree-checkbox-inner {
+      background-color: var(--schemes-primary-primary-4) !important;
+      border-color: var(--schemes-primary-primary-4) !important;
+    }
+  }
+}
+

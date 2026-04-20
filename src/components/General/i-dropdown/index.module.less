@@ -1,0 +1,60 @@
+@import '@/styles/common.less';
+@import '@/styles/typography.less';
+
+.dropdown {
+  :global {
+    .ant-dropdown-menu {
+      background-color: var(--schemes-neutral-neutral-1);
+      border-radius: var(--radius-regular, 10px);
+      border: 0.5px solid var(--schemes-outlines-outline-variant, #d4dade);
+      padding: 0 !important;
+      box-shadow:
+        0 6px 16px 0 rgba(0, 0, 0, 0.08),
+        0 3px 6px -4px rgba(0, 0, 0, 0.12),
+        0 9px 28px 8px rgba(0, 0, 0, 0.05);
+      max-height: 396px;
+      overflow-y: auto;
+      .CommonScrollbar();
+
+      .ant-dropdown-menu-item {
+        height: 44px;
+        line-height: 44px;
+        padding: 0 12px;
+        color: var(--schemes-background-on-background, #131313);
+        transition: background 0.3s;
+        display: flex;
+        align-items: center;
+        border-radius: 0;
+        .Body-Standard-Regular();
+
+        &:hover {
+          background: var(--schemes-neutral-neutral-2, #f3f4f4);
+        }
+
+        &-active {
+          background: var(--schemes-neutral-neutral-2, #f3f4f4);
+        }
+
+        &-selected {
+          background: var(--schemes-neutral-neutral-2, #f3f4f4);
+          font-weight: @font-weight-regular;
+        }
+
+        &-disabled {
+          color: var(--schemes-neutral-neutral-4, #b4b9bf);
+          cursor: not-allowed;
+
+          &:hover {
+            background: transparent;
+          }
+        }
+      }
+
+      // 分割线样式
+      .ant-dropdown-menu-item-divider {
+        background-color: var(--schemes-outlines-outline-variant, #d4dade);
+        margin: 0;
+      }
+    }
+  }
+}

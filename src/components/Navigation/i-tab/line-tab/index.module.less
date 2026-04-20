@@ -1,0 +1,73 @@
+@import '@/styles/typography';
+
+.lineTabsContainer {
+  // Line Tab 样式 - 下划线风格
+  :global {
+    .ant-tabs-nav::before {
+      border-bottom: 0.5px solid var(--schemes-outlines-outline-variant);
+    }
+
+    .ant-tabs-nav {
+      margin-bottom: 0;
+    }
+
+    .ant-tabs-tab {
+      padding: 14px 16px;
+    }
+
+    .ant-tabs-tab + .ant-tabs-tab {
+      margin: 0px;
+    }
+
+    // Tab 样式 - 文字样式
+    .ant-tabs-tab-btn {
+      .Body-Standard-Regular();
+      color: var(--schemes-background-on-background) !important;
+      text-shadow: none !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      // Tab 样式 - 防止切换Tab时文字抖动
+      span {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        &::after {
+          content: attr(data-label);
+          display: block;
+          height: 0;
+          visibility: hidden;
+          overflow: hidden;
+          user-select: none;
+          pointer-events: none;
+          font-weight: @font-weight-bold;
+        }
+      }
+    }
+
+    // Active 样式 - 文字加粗
+    .ant-tabs-tab-active .ant-tabs-tab-btn {
+      .Body-Standard-Bold();
+      color: var(--schemes-background-on-background) !important;
+    }
+
+    // Active 样式 - 下划线
+    .ant-tabs-ink-bar {
+      background: var(--schemes-primary-primary) !important;
+      height: 2px;
+    }
+
+    // Hover 样式 - 文字颜色 (排除禁用态和选中态)
+    .ant-tabs-tab:not(.ant-tabs-tab-disabled):not(.ant-tabs-tab-active):hover
+      .ant-tabs-tab-btn {
+      color: var(--schemes-primary-primary) !important;
+    }
+
+    // Disabled 样式 - 文字颜色
+    .ant-tabs-tab-disabled .ant-tabs-tab-btn {
+      color: var(--schemes-neutral-neutral-4) !important;
+      cursor: not-allowed;
+    }
+  }
+}

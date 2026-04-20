@@ -1,0 +1,30 @@
+@import '@/styles/typography.less';
+
+.nameRoot {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nameButton {
+}
+
+.previewHost {
+  position: fixed;
+  left: -99999px;
+  top: -99999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.image {
+  :global {
+    .ant-image-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-regular);
+    }
+  }
+}

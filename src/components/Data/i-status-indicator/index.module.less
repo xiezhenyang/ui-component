@@ -1,0 +1,40 @@
+@import '@/styles/typography.less';
+
+.indicatorWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.indicator {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.label {
+  .Body-Standard-Regular();
+  color: var(--schemes-background-on-background);
+}
+
+.warning {
+  background: var(--schemes-warning-warning);
+}
+
+.blue {
+  background: var(--schemes-blue-blue);
+}
+
+.error {
+  background: var(--schemes-error-error);
+}
+
+.success {
+  background: var(--schemes-success-success);
+}
+
+.neutral4 {
+  background: var(--schemes-neutral-neutral-4);
+}

@@ -1,0 +1,84 @@
+{
+  "name": "investment-fe-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/investment-fe-ui.umd.js",
+  "module": "dist/investment-fe-ui.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/investment-fe-ui.es.js",
+      "require": "./dist/investment-fe-ui.umd.js"
+    },
+    "./themes": "./dist/themes/index.less",
+    "./styles/common": "./dist/styles/common.less",
+    "./styles/typography": "./dist/styles/typography.less"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build:icons": "node scripts/build-icons.js",
+    "build:doc": "tsc && BUILD_DOC=true vite build",
+    "build:cddev": "tsc && BUILD_DOC=true vite build",
+    "build": "npm run build:icons && vite build",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "npm",
+    "react",
+    "antd",
+    "library",
+    "component",
+    "investment-fe-ui"
+  ],
+  "author": "investment fe team",
+  "license": "ISC",
+  "description": "A react ui library for investment fe team",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ai-fintech-solutions-investment/investment-fe-ui.git"
+  },
+  "homepage": "https://github.com/ai-fintech-solutions-investment/investment-fe-ui#readme",
+  "devDependencies": {
+    "@ant-design/icons": "^5.2.0",
+    "@types/lodash": "^4.17.20",
+    "@types/node": "^24.2.1",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@vitejs/plugin-react": "^5.0.0",
+    "antd": "^5.29.2",
+    "classnames": "^2.5.1",
+    "github-markdown-css": "^5.8.1",
+    "less": "^4.4.1",
+    "lodash": "^4.17.21",
+    "prettier": "^3.6.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "react-syntax-highlighter": "^16.1.0",
+    "remark-gfm": "^4.0.1",
+    "rollup-plugin-postcss": "^4.0.2",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.2",
+    "vite-plugin-dts": "^4.5.4",
+    "vite-plugin-libcss": "^1.1.2",
+    "vite-plugin-static-copy": "^3.1.2"
+  },
+  "peerDependencies": {
+    "@ant-design/icons": ">=5",
+    "antd": ">=5",
+    "dayjs": ">=1",
+    "lodash": ">=4",
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

@@ -1,0 +1,200 @@
+@import (reference) '@/styles/typography.less';
+
+// Define missing variables locally as they are not found in imported files
+@transition-duration-base: 0.2s;
+@transition-timing-base: ease-in-out;
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  .Body-Standard-Regular();
+
+  color: var(--schemes-background-on-background); // Text Primary replacement
+  gap: var(--spacing-regular);
+  transition: all @transition-duration-base @transition-timing-base;
+
+  // Hover effect for regular variant
+  &:hover:not(&-disabled) {
+    .indicator {
+      border-color: var(--schemes-primary-primary);
+      box-shadow: 0 0 0 2px var(--schemes-state-layers-primary-10);
+      background: var(--schemes-state-layers-primary-16);
+    }
+  }
+
+  &:hover:has(.input:checked):not(&-disabled):not(&-error):not(:active) {
+    .indicator {
+      border-color: var(--schemes-primary-primary);
+      box-shadow: 0 0 0 2px var(--schemes-state-layers-primary-10);
+      background-color: var(--schemes-primary-primary);
+      background: linear-gradient(0deg, var(--schemes-state-layers-white-16) 0%, var(--schemes-state-layers-white-16) 100%), var(--schemes-primary-primary);
+
+    }
+  }
+
+  // Active (pressed) effect for regular variant
+  &:active:not(&-disabled) {
+    // transform: scale(0.98);
+    .indicator {
+      // transform: scale(0.95);
+      background: var(--schemes-state-layers-primary-8);
+    }
+  }
+
+  &-disabled {
+    cursor: not-allowed;
+    color: var(--schemes-neutral-neutral-4); // Text Disabled
+  }
+
+  &-bordered {
+    width: 260px;
+    padding: 16px var(--spacing-large);
+    border: 1px solid var(--schemes-outlines-outline-variant); // Border Base replacement
+    border-radius: var(--radius-regular);
+    transition: all @transition-duration-base @transition-timing-base;
+
+    display: inline-flex;
+    align-items: center;
+
+    &:hover:not(.wrapper-disabled):not(.wrapper-error) {
+      border-color: var(--schemes-primary-primary);
+    }
+
+    // Active (pressed) effect for bordered variant
+    &:active:not(.wrapper-disabled) {
+      transform: scale(0.98);
+    }
+
+    &:has(.input:checked):not(.wrapper-disabled):not(.wrapper-error) {
+      border-color: var(--schemes-primary-primary);
+    }
+  }
+
+  &-error {
+    .indicator {
+      border-color: var(--schemes-error-error);
+    }
+    .input:checked + .indicator {
+      background-color: var(--schemes-error-error);
+      border-color: var(--schemes-error-error);
+    }
+  }
+
+  // Size variants
+  &-small {
+    .Body-Small-Regular();
+  }
+
+  &-medium {
+    .Body-Standard-Regular();
+  }
+
+  &-large {
+    .Body-Large-Regular();
+  }
+}
+
+.radioInputWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+    margin: 3px 2px;
+
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: inherit;
+  z-index: 1;
+
+  &:checked + .indicator {
+    border-color: var(--schemes-primary-primary);
+    background-color: var(--schemes-primary-primary);
+
+    &::after {
+      transform: scale(1);
+    }
+  }
+
+  &:disabled + .indicator {
+    background-color: var(--schemes-neutral-neutral-2); // Disabled Bg
+    border-color: var(--schemes-neutral-neutral-3); // Disabled Border
+    cursor: not-allowed;
+    box-shadow: none; // Remove focus ring if disabled
+
+    &::after {
+      background-color: var(--schemes-neutral-neutral-4); // Disabled Dot
+    }
+  }
+
+  // 禁用 + 选中
+  &:disabled:checked + .indicator {
+    border-color: var(--schemes-neutral-neutral-4);
+    background-color: var(--schemes-neutral-neutral-4);
+    cursor: not-allowed;
+    box-shadow: none;
+
+    &::after {
+      background-color: #fff;
+    }
+  }
+
+  // Add focus styles
+  &:focus + .indicator,
+  &:focus-visible + .indicator {
+    border-color: var(--schemes-primary-primary);
+    box-shadow: 0 0 0 1px var(--schemes-state-layers-primary-20); // Focus ring
+  }
+}
+
+.indicator {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--schemes-outlines-outline-variant);
+  border-radius: 50%;
+  background-color: var(--schemes-background-background);
+  transition:
+    all @transition-duration-base @transition-timing-base,
+    transform 0.1s ease;
+
+  &:hover {
+    background-color: green;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(
+      --schemes-background-background
+    ); // Dot color (white usually, but using bg var)
+    transform: scale(0);
+    transition: transform @transition-duration-base @transition-timing-base;
+    
+  }
+}
+
+.label {
+  user-select: none;
+}
+
+// Group styles
+.group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-regular);
+}

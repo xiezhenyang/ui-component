@@ -1,0 +1,42 @@
+.utilsBox {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+
+  .menuBox {
+    width: 260px;
+    height: 100%;
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+    overflow-y: auto;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 0;
+
+    .menuItem {
+      padding: 0 24px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      color: #000000e0;
+      transition: all 0.2s;
+      &:hover {
+        background: #0000000f;
+      }
+    }
+
+    .menuItemActive {
+      background: #e9f4fe !important;
+      color: rgb(22, 119, 255) !important;
+    }
+  }
+
+  .contentBox {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+  }
+}

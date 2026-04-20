@@ -1,0 +1,363 @@
+@import '@/styles/common.less';
+@import '@/styles/typography.less';
+
+.label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.subTitle {
+  color: var(--schemes-neutral-neutral-5);
+  margin-left: 2px;
+}
+
+.treeSelectWrapper {
+  .subTitle {
+    .Body-Small-Regular();
+  }
+
+  :global {
+    .ant-select-selector {
+      .ant-select-selection-item {
+        color: var(--schemes-background-on-background, #131313);
+        .Body-Standard-Regular();
+      }
+
+      .ant-select-selection-placeholder {
+        color: var(--schemes-neutral-neutral-5, #8e9394);
+        .Body-Standard-Regular();
+      }
+    }
+
+    .ant-select-selection-search-input {
+      .Body-Standard-Regular();
+    }
+  }
+}
+
+.requiredInactive {
+  :global {
+    // 给未浮动状态的左上角必填星号留出空间，避免遮挡 placeholder/文字
+    .ant-select-selector {
+      padding-left: 28px !important;
+    }
+  }
+}
+
+.treeSelectBase {
+  // antd status="error"：需要压过我们自定义的 hover/focus 样式（这些都有 !important）
+  &:global(.ant-select-status-error) {
+    :global(.ant-select-selector) {
+      border: 1px solid var(--schemes-error-error) !important;
+      box-shadow: inset 0 0 0 1px var(--schemes-error-error) !important;
+    }
+
+    :global(.ant-select-selector:focus-within) {
+      border: 1px solid var(--schemes-error-error) !important;
+      box-shadow: inset 0 0 0 1px var(--schemes-error-error) !important;
+    }
+  }
+
+  &:global(.ant-select):not(:global(.ant-select-disabled)):hover {
+    :global(.ant-select-selector) {
+      border: 1px solid var(--schemes-neutral-neutral-5) !important;
+      box-shadow: inset 0 0 0 1px var(--schemes-neutral-neutral-5) !important;
+    }
+  }
+
+  &:global(.ant-select-status-error):not(:global(.ant-select-disabled)):hover {
+    :global(.ant-select-selector) {
+      border: 1px solid var(--schemes-error-error) !important;
+      box-shadow: inset 0 0 0 1px var(--schemes-error-error) !important;
+    }
+  }
+
+  &:global(.ant-select-disabled) {
+    :global(.ant-select-selector) {
+      background-color: var(--schemes-neutral-neutral-1) !important;
+      color: var(--schemes-neutral-neutral-6) !important;
+    }
+  }
+
+  :global {
+    .ant-select-selector {
+      min-height: 44px !important;
+      padding: 6px 12px !important;
+      // 右侧为 suffixIcon / clear 预留安全间距，避免内容（文字或 tags）压到图标下面
+      padding-right: 44px !important;
+      transition: border-color 0.2s ease;
+      border-radius: var(--radius-regular, 10px);
+    }
+
+    .ant-select-selector:focus-within {
+      border: 1px solid var(--schemes-primary-primary) !important;
+      box-shadow: inset 0 0 0 1px var(--schemes-primary-primary) !important;
+    }
+
+    // antd 在多选/勾选模式下，内容会放在 overflow 容器里；
+    // 给 overflow 再留一层右侧间距，避免最后一个 tag 贴近 arrow 区域
+    .ant-select-selection-overflow {
+      padding-right: 8px;
+    }
+
+    .ant-select-arrow {
+      top: 60% !important;
+      height: 18px;
+      inset-inline-end: 16px !important;
+      z-index: 1;
+      // 避免箭头区域抢占 clear 的点击
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+    .ant-select-clear {
+      // antd 默认：非 hover 不展示 clear
+      opacity: 0;
+      // 仍需拦截点击，避免点击穿透到 selector 打开下拉
+      pointer-events: auto;
+      // 覆盖在 suffixIcon(arrow) 上方，且点击热区与箭头一致
+      inset-inline-end: 15px !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      margin-top: 6px !important;
+      // 与 suffixIcon（magnifying-glass / caret-down）保持一致的视觉尺寸
+      font-size: 18px !important;
+      // 通过背景色遮住下层 suffixIcon，避免叠影
+      background: var(--schemes-background-background, #fff);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--schemes-neutral-neutral-5);
+      z-index: 2;
+
+      :global(.anticon) {
+        font-size: 18px;
+        line-height: 1;
+      }
+      :global(svg) {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+}
+
+.treeSelectSingle {
+  .treeSelectBase();
+}
+
+.treeSelectMultiple {
+  .treeSelectBase();
+  :global {
+    .ant-select-selector {
+      max-height: 96px !important;
+      padding-left: 3px !important;
+      overflow: auto;
+    }
+    .ant-select-arrow {
+      top: 45% !important;
+      height: 18px;
+      inset-inline-end: 16px !important;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .ant-select-clear {
+      opacity: 0;
+      pointer-events: auto;
+      inset-inline-end: 15px !important;
+      top: 43% !important;
+      margin-top: 4px !important;
+      font-size: 18px !important;
+      background: var(--schemes-background-background, #fff);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--schemes-neutral-neutral-5);
+      z-index: 2;
+
+      :global(.anticon) {
+        font-size: 18px;
+        line-height: 1;
+      }
+      :global(svg) {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+}
+
+.suffixIcon {
+  font-size: 18px;
+  color: var(--schemes-neutral-neutral-5);
+}
+
+.suffixIconOpen {
+  font-size: 16px;
+  color: var(--schemes-neutral-neutral-5);
+}
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.errorText {
+  .Body-Small-Regular();
+  color: var(--schemes-error-error);
+}
+
+.treeSelectPopup {
+  :global {
+    /**
+     * 节点标题换行时与首行对齐：
+     * - 树节点行本身已是 flex-start，但 Checkbox 全局样式含 align-self: center（antd #41564），
+     *   会在多行标题时把勾选框拉到垂直居中，必须按节点覆盖。
+     */
+    .ant-select-tree-treenode,
+    .ant-tree-treenode {
+      align-items: flex-start !important;
+    }
+
+    .ant-select-tree-checkbox,
+    .ant-tree-checkbox {
+      align-self: flex-start !important;
+      // 与前置展开图标的视觉中心对齐（覆盖 antd 默认居中行为）
+      margin-top: 4px !important;
+    }
+
+    /**
+     * TreeSelect/Tree 的 checkbox（treeCheckable）样式统一到 ICheckbox：
+     * - 使用相同的 check/minus SVG
+     * - 隐藏 antd 默认的 ✓/半选样式
+     * - 统一 hover/disabled/checked 交互
+     */
+    .ant-select-tree-checkbox-inner,
+    .ant-tree-checkbox-inner {
+      width: 16px;
+      height: 16px;
+      box-sizing: border-box;
+      border-color: var(--schemes-outlines-outline);
+    }
+
+    .ant-select-tree-checkbox-disabled .ant-select-tree-checkbox-inner,
+    .ant-tree-checkbox-disabled .ant-tree-checkbox-inner {
+      background-color: var(--schemes-background-background);
+      border-color: var(--schemes-outlines-outline-variant);
+    }
+
+    .ant-select-tree-checkbox-disabled,
+    .ant-tree-checkbox-disabled {
+      cursor: not-allowed;
+    }
+
+    // 禁用且未选中：显示“禁止/不可选”样式（方框内一横）
+    .ant-select-tree-checkbox-disabled:not(
+        .ant-select-tree-checkbox-checked
+      ):not(.ant-select-tree-checkbox-indeterminate)
+      .ant-select-tree-checkbox-inner,
+    .ant-tree-checkbox-disabled:not(.ant-tree-checkbox-checked):not(
+        .ant-tree-checkbox-indeterminate
+      )
+      .ant-tree-checkbox-inner {
+      padding: 2px;
+      background-image: url('@/assets/svgs/checkBoxMinusIcon.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 12px 12px;
+    }
+
+    // 未选中态 hover（排除禁用）
+    .ant-select-tree-checkbox:not(.ant-select-tree-checkbox-checked):not(
+        .ant-select-tree-checkbox-disabled
+      ):hover
+      .ant-select-tree-checkbox-inner,
+    .ant-tree-checkbox:not(.ant-tree-checkbox-checked):not(
+        .ant-tree-checkbox-disabled
+      ):hover
+      .ant-tree-checkbox-inner {
+      background-color: var(--schemes-state-layers-primary-16);
+    }
+
+    // 选中态 hover（排除禁用）
+    .ant-select-tree-checkbox-checked:not(
+        .ant-select-tree-checkbox-disabled
+      ):hover
+      .ant-select-tree-checkbox-inner,
+    .ant-tree-checkbox-checked:not(.ant-tree-checkbox-disabled):hover
+      .ant-tree-checkbox-inner {
+      background-color: var(--schemes-primary-primary-4) !important;
+      border-color: var(--schemes-primary-primary-4) !important;
+    }
+
+    /**
+     * antd TreeSelect/Tree 的半选态：
+     * - TreeSelect 下拉里常见类名为 ant-select-tree-checkbox-*
+     * - Tree 组件为 ant-tree-checkbox-*
+     * 这里同时覆盖，避免版本/组件差异导致不生效
+     */
+    .ant-select-tree-checkbox-indeterminate .ant-select-tree-checkbox-inner,
+    .ant-tree-checkbox-indeterminate .ant-tree-checkbox-inner {
+      background-color: var(--schemes-primary-primary) !important;
+      border-color: var(--schemes-primary-primary) !important;
+      border: none;
+      padding: 2px;
+      background-image: url('@/assets/svgs/checkBoxMinusIcon.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 12px 12px;
+    }
+
+    .ant-select-tree-checkbox-indeterminate
+      .ant-select-tree-checkbox-inner:after,
+    .ant-tree-checkbox-indeterminate .ant-tree-checkbox-inner:after {
+      display: none !important;
+    }
+
+    /**
+     * 禁用节点的交互表现：
+     * - 禁用节点/禁用 checkbox 不应出现 hover 背景
+     * - 鼠标指针显示 not-allowed，且点击不触发选择/勾选
+     */
+    .ant-select-tree-treenode-disabled .ant-select-tree-node-content-wrapper,
+    .ant-tree-treenode-disabled .ant-tree-node-content-wrapper {
+      cursor: not-allowed;
+      // 固定禁用节点文案样式：只变灰，不改变字重/装饰
+      color: var(--schemes-neutral-neutral-5) !important;
+      font-weight: inherit !important;
+      text-decoration: none !important;
+    }
+
+    .ant-select-tree-treenode-disabled
+      .ant-select-tree-node-content-wrapper:hover,
+    .ant-tree-treenode-disabled .ant-tree-node-content-wrapper:hover {
+      background: transparent !important;
+    }
+
+    // treeCheckable 场景：禁用 checkbox 的节点（disableCheckbox）也禁用内容区 hover/点击
+    .ant-select-tree-checkbox-disabled + .ant-select-tree-node-content-wrapper,
+    .ant-tree-checkbox-disabled + .ant-tree-node-content-wrapper {
+      cursor: not-allowed;
+      // 固定 disableCheckbox 场景的文案样式
+      color: var(--schemes-neutral-neutral-5) !important;
+      font-weight: inherit !important;
+      text-decoration: none !important;
+      // 不要用 pointer-events: none；否则 hover 时 cursor 可能取不到这里
+      // 由 antd 的 disabled/disableCheckbox 行为负责阻止选中/勾选
+    }
+
+    .ant-select-tree-checkbox-disabled
+      + .ant-select-tree-node-content-wrapper:hover,
+    .ant-tree-checkbox-disabled + .ant-tree-node-content-wrapper:hover {
+      background: transparent !important;
+    }
+  }
+}

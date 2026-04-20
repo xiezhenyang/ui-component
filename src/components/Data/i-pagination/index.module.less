@@ -1,0 +1,192 @@
+@import '@/styles/typography.less';
+
+.paginationBox {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .paginationLeft {
+    .Body-Standard-Regular();
+    color: var(--schemes-background-on-background);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-regular);
+
+    .switchPageSizeButton {
+      display: flex;
+      align-items: center;
+      height: 34px;
+      padding: var(--radius-medium);
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--schemes-outlines-outline-variant);
+      cursor: pointer;
+
+      .switchPageSizeButtonText {
+        .Body-Standard-Medium();
+        color: var(--schemes-background-on-background);
+      }
+
+      .switchPageSizeButtonIcon {
+        font-size: 16px;
+        color: var(--schemes-background-on-background);
+      }
+    }
+
+    .paginationTotalText {
+      .Body-Standard-Regular();
+      color: var(--schemes-background-on-background);
+    }
+  }
+
+  .paginationLeftSimple {
+    .Body-Standard-Regular();
+    color: var(--schemes-background-on-background);
+  }
+
+  .pagination {
+    :global {
+      // 页码公共样式
+      .pagination-item-common {
+        min-width: 28px;
+        padding: var(--spacing-xsmall) var(--spacing-regular);
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: var(--spacing-xsmall);
+      }
+
+      // 翻页按钮
+      .ant-pagination-prev,
+      .ant-pagination-next {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        min-width: 28px;
+        margin-right: 0;
+        font-size: 14px;
+        button {
+          color: var(--schemes-neutral-neutral-5);
+        }
+        &:hover:not(.ant-pagination-disabled) {
+          button {
+            background: var(--schemes-neutral-neutral-2);
+          }
+        }
+        &.ant-pagination-disabled {
+          button {
+            color: var(--schemes-neutral-neutral-3);
+          }
+        }
+      }
+      .ant-pagination-prev {
+        margin-right: var(--spacing-xsmall);
+        button {
+          color: var(--schemes-neutral-neutral-5);
+        }
+        &:hover:not(.ant-pagination-disabled) {
+          button {
+            background: var(--schemes-neutral-neutral-2);
+          }
+        }
+        &.ant-pagination-disabled {
+          button {
+            color: var(--schemes-neutral-neutral-3);
+          }
+        }
+      }
+      // 默认页码
+      .ant-pagination-item {
+        .pagination-item-common();
+        a {
+          color: var(--schemes-neutral-neutral-5);
+          font-family: Poppins;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 400;
+          padding: 0;
+        }
+        &:hover {
+          background: var(--schemes-neutral-neutral-2);
+        }
+      }
+      // 激活页码
+      .ant-pagination-item-active {
+        .pagination-item-common();
+        border: none;
+        a {
+          font-family: Poppins;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 500;
+          color: var(--schemes-background-on-background);
+          padding: 0;
+        }
+      }
+      // 省略号
+      .ant-pagination-jump-next,
+      .ant-pagination-jump-prev {
+        color: var(--schemes-neutral-neutral-5);
+        height: 28px;
+        line-height: 28px;
+        .ant-pagination-item-link-icon {
+          color: var(--schemes-neutral-neutral-5);
+        }
+      }
+    }
+  }
+}
+
+.cursorLeft {
+  .Body-Standard-Regular();
+  color: var(--schemes-background-on-background);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-regular);
+
+  .cursorDot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--schemes-background-on-background);
+    font-size: 0;
+    flex-shrink: 0;
+  }
+}
+
+.cursorButtons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-regular);
+}
+
+.pageSizePopover {
+  :global {
+    .ant-popover-inner {
+      overflow: hidden;
+      padding: 1px;
+      border-radius: var(--radius-regular);
+      background: var(--schemes-neutral-neutral-1);
+      box-shadow:
+        0 0 0 0.5px var(--schemes-outlines-outline-variant) inset,
+        0 10px 24px 0 rgba(0, 0, 0, 0.08);
+    }
+  }
+  .pageSizeItem {
+    .Body-Standard-Regular();
+    padding: var(--spacing-xsmall) 11px;
+    height: 44px;
+    cursor: pointer;
+    min-width: 140px;
+    display: flex;
+    align-items: center;
+    color: var(--schemes-background-on-background);
+    &:hover {
+      background: var(--schemes-neutral-neutral-2);
+    }
+  }
+}

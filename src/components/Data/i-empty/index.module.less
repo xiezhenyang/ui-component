@@ -1,0 +1,21 @@
+@import '@/styles/typography.less';
+
+.emptyBox {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+  padding: 80px 0;
+
+  .emptyImg {
+    width: 100px;
+    height: 100px;
+  }
+
+  .emptyText {
+    color: var(--schemes-neutral-neutral-5);
+    .Body-Standard-Regular();
+  }
+}

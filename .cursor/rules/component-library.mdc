@@ -1,0 +1,1579 @@
+---
+description:
+  investment-fe-ui 组件库内容声明（React 组件、CSS
+  变量、排版、主题、图标、工具方法）
+alwaysApply: true
+---
+
+# 文档用途说明
+
+本文档为 **investment-fe-ui**
+的**内容声明**：组件 Props 与用法、CSS 变量、typography 混入、主题变量、图标列表、工具函数签名等，供业务项目引用时查阅。**开发规范与行为说明**（如不推荐使用的导出、还原 Figma 注意事项、自检清单）见《Figma 接入组件库规范》(figma-integration-conventions.mdc)。
+
+---
+
+# 其他项目中的引入与接入
+
+## 组件与工具（JS/TS）
+
+```ts
+import {
+  ITable,
+  IButton,
+  ITooltip,
+  IIcon,
+  ISteps,
+  IBreadcrumb,
+  ICascader,
+  IProgress,
+  type StrictColumnsType,
+  type IconName,
+  type IProgressProps,
+  formatAmount,
+  formatDate,
+  COMMON_DATE_FORMAT,
+} from 'investment-fe-ui';
+```
+
+## 样式（Less）
+
+组件库通过 npm 包暴露以下样式入口，在业务项目的 Less 中按需引入（路径以安装后的包名为准，一般为
+`investment-fe-ui`）：
+
+| 引入路径                                        | 说明                                                                          |
+| ----------------------------------------------- | ----------------------------------------------------------------------------- |
+| `@import 'investment-fe-ui/styles/typography';` | 字体排版混入                                                                  |
+| `@import 'investment-fe-ui/styles/common';`     | :root 下 CSS 变量（padding/radius/spacing）及 .CommonScrollbar、.TextOverflow |
+| `investment-fe-ui/themes`                       | 主题 less（advisor/nise 亮色/暗色），入口或根布局引入一次即可                 |
+
+主题使用：根节点加类名如
+`<div className="advisor light-theme">`，并引入主题 less，使 `--schemes-*`
+等变量生效。
+
+## 依赖（peerDependencies）
+
+业务项目需安装：`react`、`react-dom`（>=18），`antd`（>=5），`dayjs`（>=1），`lodash`（>=4）。部分组件基于 antd 封装，表格、日期、下拉等会依赖 antd 样式。
+
+---
+
+# investment-fe-ui 组件库参考
+
+## 仓库结构概览（供对照，业务项目无此源码）
+
+组件库内部结构仅供参考，业务项目仅通过 npm 包使用。导出入口对应关系如下：
+
+| 库内路径               | 业务项目使用方式                                                      |
+| ---------------------- | --------------------------------------------------------------------- |
+| components/\*          | `import { IButton, ITable, ... } from 'investment-fe-ui'`             |
+| styles/common.less     | `@import 'investment-fe-ui/styles/common';`                           |
+| styles/typography.less | `@import 'investment-fe-ui/styles/typography';`                       |
+| themes/\*              | 引入 `investment-fe-ui/themes`，根节点加 `advisor light-theme` 等类名 |
+| utils/index.ts         | `import { formatAmount, formatDate, ... } from 'investment-fe-ui'`    |
+
+```
+src/
+├── components/  → General, Forms, Navigation, Data, Feedback, Migrate, Deprecated
+├── styles/      → common.less（变量+CommonScrollbar+TextOverflow）, typography.less（排版混入）
+├── themes/      → advisor.less, nise.less（亮/暗色 CSS 变量）
+└── utils/       → 金额/日期/文件/URL/脱敏/剪贴板/CSS变量 等工具
+```
+
+---
+
+## 一、React 组件
+
+> 以下 Props 表为自包含参考，其他项目使用时无法读取源码，请按表使用。未列出的属性一般可透传至底层 antd 或原生元素。
+
+### General 组件
+
+#### `IIcon`
+
+渲染内联 SVG 图标，`name` 必须为 `IconName`
+类型（见第五节图标列表）。组件自动检测图标是单色还是多色，采用不同颜色控制策略：
+
+- **单色图标**：传入 `className` 或 `style.color` 时，SVG 内非 `none`
+  的 fill/stroke 自动替换为 `currentColor`
+- **多色图标**（如国旗、品牌图形）：默认保留 SVG 内建多色，`className`
+  只影响大小等非颜色样式；如需强制覆盖颜色，传 `forceCurrentColor`
+
+| Props             | 类型                                           | 默认                     | 说明                                                    |
+| ----------------- | ---------------------------------------------- | ------------------------ | ------------------------------------------------------- |
+| name              | IconName \| (string & {})                      | 必填                     | 图标名称，驼峰如 arrowDown 或短横线如 arrow-down        |
+| style             | React.CSSProperties                            | —                        | 如 fontSize、color 控制大小与颜色                       |
+| className         | string                                         | —                        | 自定义类名；单色图标传此项会触发 currentColor 替换      |
+| forceCurrentColor | boolean                                        | false                    | 强制将多色图标颜色替换为 currentColor，仅对多色图标生效 |
+| onClick           | (e: React.MouseEvent<HTMLSpanElement>) => void | —                        | 点击事件                                                |
+| aria-label        | string                                         | —                        | 无障碍标签，有值时建议设置                              |
+| aria-hidden       | boolean                                        | true（无 aria-label 时） | 是否对辅助技术隐藏                                      |
+
+```tsx
+<IIcon name="search" style={{ fontSize: 24, color: '#ff0000' }} />
+<IIcon name="edit" onClick={() => {}} aria-label="编辑" />
+
+{/* 单色图标：className 可动态控色 */}
+<IIcon name="edit" className={isActive ? styles.active : ''} />
+
+{/* 多色图标：只改大小，保留多色 */}
+<IIcon name="flag-china" style={{ fontSize: 24 }} />
+
+{/* 多色图标：强制覆盖颜色 */}
+<IIcon name="flag-china" forceCurrentColor style={{ color: 'gray' }} />
+
+// 从库可同时导入类型与图标名列表
+import { IIcon, iconNames, type IconName } from 'investment-fe-ui';
+```
+
+---
+
+#### `IButton`
+
+不依赖 Ant Design 的轻量按钮，支持多种变体与尺寸。
+
+| Props          | 类型                                                                                                                             | 默认            | 说明                                             |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------- | ------------------------------------------------ |
+| variant        | 'solid' \| 'outline' \| 'text-secondary' \| 'underline' \| 'text-primary' \| 'underline-compact' \| 'outline-error' \| 'warning' | 'solid'         | 按钮变体                                         |
+| size           | 'small' \| 'medium' \| 'large'                                                                                                   | 'medium'        | 高度约 34/44/56px                                |
+| icon           | string (IconName)                                                                                                                | —               | 图标名                                           |
+| iconPosition   | 'start' \| 'end'                                                                                                                 | 'start'         | 图标相对文字位置                                 |
+| iconOnly       | boolean                                                                                                                          | —               | 仅图标无文字（或仅传 icon 不传 children 时自动） |
+| loading        | boolean                                                                                                                          | false           | 加载态，显示 loading 图标并禁用                  |
+| disabled       | boolean                                                                                                                          | false           | 禁用                                             |
+| block          | boolean                                                                                                                          | false           | 宽度 100%                                        |
+| fixedWidth     | boolean                                                                                                                          | false           | 固定宽度 140px                                   |
+| underlineColor | 'primary' \| 'secondary' \| 'error'                                                                                              | 'primary'       | 仅 variant='underline-compact' 时生效            |
+| htmlType       | 'button' \| 'submit' \| 'reset'                                                                                                  | 'button'        | 原生 type                                        |
+| wave           | boolean                                                                                                                          | 按 variant 默认 | 是否点击波纹                                     |
+
+```tsx
+<IButton variant="solid" size="medium">确认</IButton>
+<IButton variant="outline" icon="search" loading>搜索中</IButton>
+<IButton variant="underline-compact" underlineColor="error">删除</IButton>
+<IButton icon="close" />  // iconOnly
+```
+
+---
+
+#### `ITab`
+
+通过 `tabType` 切换四种 Tab 实现，Props 随类型不同。
+
+- **tabType='capsule' | 'small-capsule'**（CapsuleTabProps /
+  SmallCapsuleTabProps）
+  - `tabsOptions`: `{ label: string; value: string; disabled?: boolean }[]` 必填
+  - `handleTab?: (value: string) => void`
+  - `activeTabValue?: string` 受控
+  - `activeTabFontWeight?: string` 默认 '600'
+  - `tabItemRightMargin?: string`
+  - `baseTabsItemStyle?`, `baseTabsBoxStyle?` 样式
+
+- **tabType='line' | 'card'**（LineTabProps / CardTabProps，继承 antd
+  TabsProps）
+  - `items`: antd Tabs 的 items
+  - `activeKey?`, `onChange?` 等
+  - `tabTextStyle?`, `tabTextClassName?`, `containerClassName?`
+
+```tsx
+<ITab tabType="capsule" tabsOptions={[{ label: 'Tab1', value: '1' }, { label: 'Tab2', value: '2' }]} activeTabValue={key} handleTab={setKey} />
+<ITab tabType="line" items={[{ key: '1', label: 'Tab1', children: <div/> }]} activeKey={key} onChange={setKey} />
+```
+
+---
+
+#### `IModal`
+
+基于 Ant Design Modal 的定制弹窗：**关闭**统一走
+`onClose`（右上角自定义关闭图标）；antd 默认 `footer`/`closable` 关闭，页脚通过
+`footer` 传入自定义节点。
+
+`IModalProps` 在
+`Omit<ModalProps, 'children' | 'footer' | 'title' | 'open' | 'onCancel' | 'destroyOnHidden'>`
+基础上扩展下表字段；其余 antd `ModalProps` 可透传（如
+`className`、`centered`、`zIndex`、`keyboard`、`getContainer`
+等）。**封装固定行为**：`maskClosable` 恒为
+`false`（点击遮罩不关闭）、`closable` 恒为
+`false`（不使用 antd 自带关闭钮）、`onCancel` 由内部转调
+`onClose`，透传这些字段也不会改变上述行为。
+
+| Props           | 类型            | 默认 | 说明                                 |
+| --------------- | --------------- | ---- | ------------------------------------ |
+| open            | boolean         | 必填 | 是否显示                             |
+| onClose         | () => void      | 必填 | 关闭回调（关闭图标、逻辑关闭时调用） |
+| title           | React.ReactNode | —    | 标题区文案                           |
+| footer          | React.ReactNode | —    | 底部自定义内容（无则保留占位布局）   |
+| loading         | boolean         | —    | 为 true 时内容区 `ISpin` 包裹加载态  |
+| destroyOnHidden | boolean         | true | 关闭时销毁子节点                     |
+| width           | number          | 600  | 宽度 px                              |
+
+**静态方法**（命令式弹窗，与 antd `Modal.info` 等签名一致，选项类型为
+`ModalFuncProps`）：`IModal.info`、`IModal.success`、`IModal.error`、`IModal.warning`、`IModal.confirm`，均返回
+`{ destroy, update }`。内部为独立挂载的定制 UI（类型对应大图标：`info`→`info-circle-dialog`，`success`→`success-circle`，`error`→`error-circle`，`warning`/`confirm`→`warning-regular`）；仅当传了
+`okText` 和/或 `cancelText` 时才渲染底部按钮。`okCancel === true`
+时主按钮区顺序为「确定（outline）+ 取消（solid）」，否则为「取消（outline）+ 确定（solid）」。`onOk`
+若返回 `Promise`，确定钮会进入 loading，待 resolve 后关闭；同步 `onOk`
+则直接关闭。静态弹窗默认 `maskClosable` 为 `false`，可通过 options 覆盖；支持
+`getContainer` 等挂载相关配置。
+
+```tsx
+<IModal
+  open={open}
+  title="标题"
+  onClose={() => setOpen(false)}
+  footer={<IButton onClick={handleOk}>确认</IButton>}>
+  内容
+</IModal>;
+
+IModal.success({
+  title: '成功',
+  content: '操作已完成',
+  okText: '知道了',
+  onOk: () => {},
+});
+```
+
+---
+
+#### `IDrawer`
+
+基于 Ant Design Drawer，关闭由 `onClose` 控制。
+
+| Props           | 类型            | 默认  | 说明             |
+| --------------- | --------------- | ----- | ---------------- |
+| open            | boolean         | 必填  | 是否显示         |
+| onClose         | () => void      | 必填  | 关闭回调         |
+| title           | React.ReactNode | —     | 标题             |
+| extra           | React.ReactNode | —     | 标题右侧区域     |
+| footer          | React.ReactNode | —     | 底部             |
+| loading         | boolean         | —     | 内容区 Spin      |
+| destroyOnHidden | boolean         | true  | 关闭时销毁内容   |
+| maskClosable    | boolean         | false | 点击遮罩是否关闭 |
+
+```tsx
+<IDrawer
+  open={open}
+  title="标题"
+  extra={<IButton>操作</IButton>}
+  onClose={() => setOpen(false)}
+  footer={<>...</>}>
+  内容
+</IDrawer>
+```
+
+---
+
+#### `ITypography`
+
+当前为展示排版类的示例页，实际排版请直接使用 **第四节** 的 CSS class（如
+`.Headline-H5-Medium`、`.Body-Standard-Regular`）。
+
+#### `IDropdown`
+
+基于 Ant Design Dropdown，扩展 `dropdownClassName`。
+
+| Props             | 类型                  | 说明                                           |
+| ----------------- | --------------------- | ---------------------------------------------- |
+| dropdownClassName | string                | 下拉层额外类名（与 overlayClassName 一并合并） |
+| menu              | DropdownProps['menu'] | 菜单配置                                       |
+| children          | ReactNode             | 触发元素                                       |
+| 其他              | DropdownProps         | 如 placement、trigger、open、onOpenChange 等   |
+
+```tsx
+<IDropdown
+  menu={{
+    items: [
+      { key: '1', label: '编辑', onClick: () => {} },
+      { key: '2', label: '删除', onClick: () => {} },
+    ],
+  }}
+  trigger={['click']}>
+  <IButton icon="more" />
+</IDropdown>
+```
+
+---
+
+### Navigation 组件
+
+#### `ISteps`
+
+基于 Ant Design `Steps`，继承 `StepsProps`，透传其余属性（如
+`current`、`items`、`direction`、`status`、`onChange` 等）。
+
+```tsx
+<ISteps
+  current={1}
+  items={[{ title: '步骤一' }, { title: '步骤二' }, { title: '步骤三' }]}
+/>
+```
+
+---
+
+#### `IBreadcrumb`
+
+基于 Ant Design `Breadcrumb`，继承 `BreadcrumbProps`（`items` / `separator` /
+`routes` 等）。
+
+```tsx
+<IBreadcrumb
+  items={[{ title: '首页' }, { title: '列表' }, { title: '详情' }]}
+/>
+```
+
+---
+
+#### `IAffix`
+
+基于 Ant Design `Affix`，继承
+`AffixProps`（`offsetTop`、`offsetBottom`、`target` 等），用于固钉页面元素。
+
+```tsx
+<IAffix offsetTop={80}>
+  <div>滚动时固定在视口内</div>
+</IAffix>
+```
+
+---
+
+### Forms 组件
+
+#### `IInput`
+
+支持 `input` / `textarea` / `password` 三种模式，集成浮动标签。继承 antd
+Input/TextArea 大部分属性。
+
+| Props       | 类型                                | 默认      | 说明                              |
+| ----------- | ----------------------------------- | --------- | --------------------------------- |
+| title       | string                              | —         | 标签，未传 placeholder 时也作占位 |
+| titleExtra  | React.ReactNode                     | —         | 标签右侧内容                      |
+| subTitle    | string                              | —         | 副标题                            |
+| required    | boolean                             | false     | 必填星号                          |
+| tooltips    | string                              | —         | 标签旁问号提示（ITooltip）        |
+| mode        | 'input' \| 'textarea' \| 'password' | 'input'   | 输入模式                          |
+| size        | 'Regular' \| 'Large'                | 'Regular' | 尺寸                              |
+| fixed       | boolean                             | false     | 标签始终浮动                      |
+| value       | string                              | —         | 受控值                            |
+| onChange    | 同 antd Input                       | —         | 变更回调                          |
+| rows        | number                              | 5         | textarea 行数                     |
+| autoSize    | TextAreaProps['autoSize']           | —         | textarea 自适应高度               |
+| placeholder | string                              | —         | 占位；未传时且未激活用 title      |
+| disabled    | boolean                             | false     | 禁用                              |
+| height      | number                              | —         | 输入框高度 px                     |
+
+```tsx
+<IInput title="邮箱" required value={val} onChange={e => setVal(e.target.value)} />
+<IInput mode="textarea" title="备注" rows={4} />
+<IInput mode="password" title="密码" />
+```
+
+---
+
+#### `ISelect`
+
+通过 `type` 区分三种选择器，默认 `type='basics'`。**options** 结构同 antd
+Select：`{ label: ReactNode; value: string | number; disabled?: boolean }[]`。除下表外继承 antd
+Select 的 value、onChange、disabled、loading、placeholder、filterOption 等。
+
+| Props    | 类型                              | 默认      | 说明                   |
+| -------- | --------------------------------- | --------- | ---------------------- |
+| type     | 'basics' \| 'filter' \| 'capsule' | 'basics'  | 样式类型               |
+| title    | string                            | —         | 标签（basics）         |
+| subTitle | string                            | —         | 副标题（basics）       |
+| required | boolean                           | false     | 必填（basics）         |
+| tooltips | string                            | —         | 标签旁提示（basics）   |
+| fixed    | boolean                           | false     | 标签始终浮动（basics） |
+| size     | 'Regular' \| 'Large'              | 'Regular' | 尺寸（basics）         |
+
+```tsx
+<ISelect type="basics" title="国家" options={[{ label: '中国', value: 'cn' }]} value={v} onChange={setV} />
+<ISelect type="filter" ... />
+<ISelect type="capsule" ... />
+```
+
+---
+
+#### `ICascader`
+
+基于 antd `Cascader`，视觉与交互对齐
+`ISelect`（basics）：浮动标签、`IFloatingLabel` 包裹、自定义
+`suffixIcon`、空状态 `SelectDefaultNotData`。`ICascaderProps` 为
+`Omit<CascaderProps, 'size'>` 加下表字段；其余与 antd `Cascader`
+一致（`options`、`value`、`onChange`、`multiple`、`showSearch` 等）。
+
+| Props                  | 类型                 | 默认      | 说明                                                               |
+| ---------------------- | -------------------- | --------- | ------------------------------------------------------------------ |
+| title                  | string               | —         | 浮动标签主标题                                                     |
+| subTitle               | string               | —         | 副标题，随 title 展示                                              |
+| required               | boolean              | false     | 必填星号                                                           |
+| tooltips               | string               | —         | 标签旁问号提示（ITooltip）                                         |
+| fixed                  | boolean              | false     | 标签始终浮动                                                       |
+| size                   | 'Regular' \| 'Large' | 'Regular' | 封装层尺寸（非 antd 原生 size）                                    |
+| keepPlaceholderOnFocus | boolean              | false     | 聚焦且无值时是否仍显示 placeholder；默认 false，避免与浮动标签重叠 |
+
+```tsx
+<ICascader
+  title="所在地区"
+  required
+  options={options}
+  placeholder="请选择"
+  showSearch
+/>
+```
+
+---
+
+#### `ITreeSelect`
+
+基于 antd `TreeSelect`，`Omit<TreeSelectProps, 'size'>`
+加下表扩展字段；浮动标签与 `ISelect`/`ICascader` 类似，内置
+`suffixIcon`（展开为 caret、搜索态为放大镜）、`loading` 时用 `ISpin`。静态子节点
+**`ITreeSelect.TreeNode`** 同 antd `TreeSelect.TreeNode`。
+
+| Props                  | 类型                 | 默认  | 说明                                                               |
+| ---------------------- | -------------------- | ----- | ------------------------------------------------------------------ |
+| title                  | string               | —     | 浮动标签主标题                                                     |
+| subTitle               | string               | —     | 副标题                                                             |
+| required               | boolean              | false | 必填星号                                                           |
+| tooltips               | string               | —     | 标签旁问号提示                                                     |
+| errorMessage           | React.ReactNode      | —     | `status="error"` 时在控件下方展示的错误文案                        |
+| fixed                  | boolean              | false | 标签始终浮动                                                       |
+| keepPlaceholderOnFocus | boolean              | false | 无值时聚焦是否仍显示 placeholder；默认 false                       |
+| 其他                   | TreeSelectProps 其余 | —     | 如 `treeData`、`multiple`、`treeCheckable`、`value`、`onChange` 等 |
+
+```tsx
+<ITreeSelect title="类目" treeData={treeData} placeholder="请选择" />
+```
+
+子节点模式与 antd 一致，可在 `ITreeSelect` 内使用 `ITreeSelect.TreeNode`
+组装树。
+
+---
+
+#### `IFilterTrigger`
+
+筛选条件触发器 UI：展示 `labelName` 与已选摘要（最多 3 项，超出为
+`+N`），可点击触发外层弹层；点击清除图标会
+`onChange({ keyName, value: [] })`。**不含**下拉面板逻辑，需与 Popover/Drawer 等配合。
+
+| Props           | 类型                                                      | 默认  | 说明                                |
+| --------------- | --------------------------------------------------------- | ----- | ----------------------------------- |
+| labelName       | string                                                    | 必填  | 左侧标签文案                        |
+| keyName         | string                                                    | —     | 回传 onChange 时用于区分多个筛选项  |
+| value           | string[]                                                  | —     | 已选展示文案列表（最多展示前 3 个） |
+| onChange        | `(params: { keyName?: string; value: string[] }) => void` | —     | 清除时传空数组                      |
+| onClickTrigger  | `(e: React.MouseEvent<HTMLDivElement>) => void`           | —     | 点击触发区域                        |
+| fullWidth       | boolean                                                   | false | 是否占满父容器宽度                  |
+| isShowCloseIcon | boolean                                                   | true  | 有值时是否显示清除图标              |
+| className/style | —                                                         | —     | 容器样式                            |
+
+---
+
+#### `ISwitch`
+
+开关，受控用 `checked` 或 `value`，非受控用 `defaultChecked` 或 `defaultValue`。
+
+| Props                        | 类型                                                            | 默认  | 说明            |
+| ---------------------------- | --------------------------------------------------------------- | ----- | --------------- |
+| checked                      | boolean                                                         | —     | 受控是否选中    |
+| value                        | boolean                                                         | —     | 同 checked 受控 |
+| defaultChecked               | boolean                                                         | false | 非受控初始选中  |
+| defaultValue                 | boolean                                                         | —     | 非受控初始值    |
+| disabled                     | boolean                                                         | false | 禁用            |
+| loading                      | boolean                                                         | false | 加载态          |
+| onChange                     | (checked: boolean) => void                                      | —     | 切换回调        |
+| onClick                      | (checked: boolean, e: React.MouseEvent<HTMLDivElement>) => void | —     | 点击            |
+| width                        | number                                                          | 36    | 宽度 px         |
+| height                       | number                                                          | 20    | 高度 px         |
+| handSize                     | number                                                          | 16    | 滑块大小 px     |
+| onBackground / offBackground | string                                                          | —     | 开/关背景色     |
+| onLabel / offLabel           | string                                                          | —     | 开/关侧文案     |
+| enableRipple                 | boolean                                                         | true  | 水波纹          |
+| autoFocus                    | boolean                                                         | —     | 自动聚焦        |
+
+---
+
+#### `ICheckbox`
+
+复选框，继承 antd CheckboxProps。另有 `ICheckbox.Group` 多选组。
+
+| Props         | 类型                 | 默认      | 说明           |
+| ------------- | -------------------- | --------- | -------------- |
+| size          | 'regular' \| 'small' | 'regular' | 尺寸 16px/12px |
+| indeterminate | boolean              | false     | 半选态         |
+| error         | boolean              | —         | 错误样式       |
+| children      | React.ReactNode      | —         | 文案           |
+
+**ICheckbox.Group**：options 或 children（多个 ICheckbox），value/defaultValue 为数组，onChange(checkedValue:
+any[])。
+
+```tsx
+<ICheckbox checked={c} onChange={e => setC(e.target.checked)}>同意协议</ICheckbox>
+<ICheckbox.Group value={list} onChange={setList} options={[{ label: 'A', value: 'a' }]} />
+```
+
+---
+
+#### `IRadio`
+
+单选框，`variant='regular'`(默认) 或
+`'bordered'`；在 Group 内时由 Group 的 value 控制选中。
+
+**IRadio.Group**：用法同 antd Radio.Group。常用 Props：`value`、`onChange`（如
+`e => setV(e.target.value)`）、`name?`；子节点为多个 `<IRadio value="..." />`
+或使用 `options`。
+
+| Props          | 类型                           | 默认      | 说明                   |
+| -------------- | ------------------------------ | --------- | ---------------------- |
+| variant        | 'regular' \| 'bordered'        | 'regular' | 样式                   |
+| value          | any                            | —         | 选项值（Group 内必填） |
+| checked        | boolean                        | —         | 受控选中               |
+| defaultChecked | boolean                        | —         | 非受控初始选中         |
+| error          | boolean                        | —         | 错误样式               |
+| size           | 'small' \| 'medium' \| 'large' | —         | 尺寸                   |
+
+```tsx
+<IRadio.Group value={v} onChange={e => setV(e.target.value)}>
+  <IRadio value="a">A</IRadio>
+  <IRadio value="b">B</IRadio>
+</IRadio.Group>
+```
+
+---
+
+#### `IAmountInput`
+
+金额输入，千分位 + 两位小数（可自定义 formatter/parser），带浮动标签。
+
+| Props      | 类型                            | 默认      | 说明               |
+| ---------- | ------------------------------- | --------- | ------------------ |
+| title      | string                          | —         | 标签               |
+| titleExtra | React.ReactNode                 | —         | 标签右侧           |
+| required   | boolean                         | false     | 必填               |
+| value      | number                          | —         | 受控值             |
+| onChange   | (value: number \| null) => void | —         | 变更               |
+| fixed      | boolean                         | false     | 标签始终浮动       |
+| size       | 'Regular' \| 'Large'            | 'Regular' | 尺寸               |
+| suffix     | React.ReactNode                 | —         | 后缀（如货币符号） |
+| height     | number                          | —         | 高度               |
+
+其余同 antd
+InputNumber（min、max、precision、disabled、placeholder 等），但 controls=false。
+
+---
+
+#### `INumberInput`
+
+数字输入框，带浮动标签，继承 antd
+InputNumber 除 formatter/parser/size 外属性。Props 同 IAmountInput（title、titleExtra、required、value、onChange、fixed、size、suffix、height）。
+
+---
+
+#### `IMixedInput`
+
+字母数字混合输入框：仅允许字母和数字，显示格式 10 位时 4-3-3、不足 10 位时从后往前 3 位一组（与 ITelInput 类似）。value/onChange 为去除空格和特殊字符后的纯字母数字串。
+
+| Props                           | 类型                  | 默认      | 说明             |
+| ------------------------------- | --------------------- | --------- | ---------------- |
+| title                           | string                | —         | 标签             |
+| required                        | boolean               | false     | 必填             |
+| value                           | string                | —         | 纯字母数字串     |
+| onChange                        | (val: string) => void | —         | 返回纯字母数字串 |
+| maxLength                       | number                | 10        | 最大有效字符长度 |
+| fixed                           | boolean               | false     | 标签始终浮动     |
+| size                            | 'Regular' \| 'Large'  | 'Regular' | 尺寸             |
+| placeholder / disabled / height | 同 IInput             | —         | —                |
+
+```tsx
+<IMixedInput title="账号" value={val} onChange={setVal} maxLength={10} />
+```
+
+#### `ISearchInput`
+
+基于 IInput，前置搜索图标，onChange 防抖。
+
+| Props        | 类型        | 默认 | 说明                                   |
+| ------------ | ----------- | ---- | -------------------------------------- |
+| debounceTime | number      | 500  | 防抖 ms，0 表示不防抖                  |
+| 其他         | IInputProps | —    | 同 IInput（title、value、onChange 等） |
+
+---
+
+#### `IFloatingLabel` / `useFloatingLabel`
+
+> **使用说明**：浮动标签能力已集成在 IInput、IAmountInput、INumberInput、ISelect(basics)、ICascader、ITreeSelect、IDatePicker、ITelInput 等表单组件中（通过
+> `title`/`required`/`fixed`/`size`
+> 等即可使用）。**后续还原设计图时无需单独使用本组件或 Hook，直接使用上述表单组件即可。**
+> 仅在需要自定义“浮动标签 + 任意控件”组合时，才直接使用 IFloatingLabel +
+> useFloatingLabel。
+
+**IFloatingLabel**：包裹输入控件，提供浮动标签与必填星号。
+
+| Props    | 类型                 | 默认      | 说明             |
+| -------- | -------------------- | --------- | ---------------- |
+| label    | React.ReactNode      | —         | 标签内容         |
+| required | boolean              | false     | 必填标记         |
+| isActive | boolean              | false     | 是否激活（浮动） |
+| fixed    | boolean              | false     | 始终浮动         |
+| size     | 'Regular' \| 'Large' | 'Regular' | 尺寸             |
+| disabled | boolean              | false     | 禁用样式         |
+| children | React.ReactNode      | 必填      | 输入控件         |
+
+**useFloatingLabel**：计算 isActive，返回 handleFocus、handleBlur 供输入框绑定。
+
+| 参数             | 类型                        | 说明                               |
+| ---------------- | --------------------------- | ---------------------------------- |
+| value            | unknown                     | 用于判断是否有值                   |
+| onFocus / onBlur | (...args: any[]) => void    | 透传                               |
+| checkHasValue    | (value: unknown) => boolean | 自定义“有值”判断（如 RangePicker） |
+
+返回：`{ isActive, handleFocus, handleBlur, focused, hasValue }`。
+
+---
+
+#### `ITelInput`
+
+电话号码输入，10 位数字，显示格式 4-3-3 空格分隔。value/onChange 为纯数字串（无空格）。
+
+| Props                           | 类型                  | 默认      | 说明         |
+| ------------------------------- | --------------------- | --------- | ------------ |
+| title                           | string                | —         | 标签         |
+| required                        | boolean               | false     | 必填         |
+| value                           | string                | —         | 纯数字串     |
+| onChange                        | (val: string) => void | —         | 返回纯数字串 |
+| fixed                           | boolean               | false     | 标签始终浮动 |
+| size                            | 'Regular' \| 'Large'  | 'Regular' | 尺寸         |
+| maxLength                       | number                | 10        | 最大位数     |
+| placeholder / disabled / height | 同 Input              | —         | —            |
+
+---
+
+### Data 组件
+
+#### `ITable`
+
+基于 Ant Design
+Table，支持固定表头、内置分页、自定义空状态。columns/dataSource/onChange 等与 antd
+Table 一致，但 pagination 由本组件接管。
+
+| Props             | 类型             | 默认 | 说明                                                                            |
+| ----------------- | ---------------- | ---- | ------------------------------------------------------------------------------- |
+| showPagination    | boolean          | —    | 是否显示分页（有数据时才显示）                                                  |
+| pagination        | IPaginationProps | —    | current, pageSize?, pageSizeOptions?, total, mode?, onChange(current, pageSize) |
+| fixedHeader       | boolean          | —    | 固定表头，需外层有高度；内部根据内容是否溢出决定是否滚动                        |
+| loading           | boolean          | —    | 表格上方 Spin                                                                   |
+| emptyConfig       | IEmptyProps      | —    | 空状态，如 { title: '暂无数据', src? }                                          |
+| className / style | —                | —    | 容器类名与样式                                                                  |
+
+导出类型：`ITableProps`、`ColumnsType`、`ColumnType`、`StrictColumnsType`、`TablePaginationConfig`、`TableRef`。
+
+```tsx
+<ITable
+  columns={columns}
+  dataSource={data}
+  showPagination
+  pagination={{
+    current,
+    pageSize,
+    total,
+    onChange: (cur, size) => {
+      setCurrent(cur);
+      setPageSize(size);
+    },
+  }}
+  fixedHeader
+  loading={loading}
+  emptyConfig={{ title: '暂无数据' }}
+/>
+```
+
+---
+
+#### `IPagination`
+
+分页条，支持四种模式：`default`（左侧 Showing + 每页条数选择，右侧页码）、`simple`（左侧总数，右侧页码）、`cursor`（完整游标分页：页码 + 数量信息 +
+Prev/Next）、`cursor-simple`（简洁游标分页：页码 + Prev/Next）。所有模式
+`current` 均必填，由父组件控制。
+
+| Props             | 类型                                                 | 默认            | 说明                                                                |
+| ----------------- | ---------------------------------------------------- | --------------- | ------------------------------------------------------------------- |
+| current           | number                                               | 必填            | 当前页码，所有模式均由外部控制                                      |
+| total             | number                                               |                 | 总条数（普通分页用，游标模式无需传）                                |
+| pageSize          | number                                               |                 | 每页条数（不传则内部 20）                                           |
+| pageSizeOptions   | number[]                                             | [5,10,20,30,50] | 每页条数选项                                                        |
+| mode              | 'default' \| 'simple' \| 'cursor' \| 'cursor-simple' | 'default'       | 展示模式                                                            |
+| currentNumber     | number                                               |                 | 游标分页专用：当前页实际返回的数据条数，> pageSize 时才允许翻下一页 |
+| showLessItems     | boolean                                              | false           | 是否收起中间页码（普通分页用）                                      |
+| onChange          | (current: number, pageSize: number) => void          |                 | 页码或 pageSize 变化                                                |
+| className / style |                                                      |                 | 容器样式                                                            |
+
+```tsx
+{
+  /* 普通分页 */
+}
+<IPagination
+  current={current}
+  total={total}
+  pageSize={pageSize}
+  pageSizeOptions={[10, 20, 50]}
+  onChange={(c, s) => {
+    setCurrent(c);
+    setPageSize(s);
+  }}
+/>;
+
+{
+  /* 完整游标分页：显示 Page X  Showing Y items + Prev/Next */
+}
+<IPagination
+  mode="cursor"
+  current={cursorCurrent}
+  pageSize={20}
+  currentNumber={currentNumber}
+  onChange={(page, size) => {
+    setCursorCurrent(page);
+    fetchData(page, size).then(res => setCurrentNumber(res.list.length));
+  }}
+/>;
+
+{
+  /* 简洁游标分页：仅显示 Page X + Prev/Next */
+}
+<IPagination
+  mode="cursor-simple"
+  current={cursorCurrent}
+  pageSize={10}
+  currentNumber={currentNumber}
+  onChange={(page, size) => {
+    setCursorCurrent(page);
+    fetchData(page, size).then(res => setCurrentNumber(res.list.length));
+  }}
+/>;
+```
+
+---
+
+#### `IStatusTag`
+
+状态标签，不同 type 对应不同背景/文字色。
+
+| Props     | 类型                                                                        | 默认     | 说明     |
+| --------- | --------------------------------------------------------------------------- | -------- | -------- |
+| type      | 'success1' \| 'error1' \| 'neutral2' \| 'warning1' \| 'warning5' \| 'blue1' | 必填     | 状态类型 |
+| size      | 'small' \| 'medium' \| 'large'                                              | 'medium' | 尺寸     |
+| children  | React.ReactNode                                                             | 必填     | 文案     |
+| className | string                                                                      | —        | 额外类名 |
+
+子组件 `StatusBlue1` 为 blue1 的封装，可按需使用。
+
+```tsx
+<IStatusTag type="success1">已通过</IStatusTag>
+<IStatusTag type="error1" size="small">驳回</IStatusTag>
+```
+
+---
+
+#### `IStatusIndicator`
+
+左侧圆点 + 可选文案，用于状态指示。
+
+| Props     | 类型                                                      | 默认 | 说明         |
+| --------- | --------------------------------------------------------- | ---- | ------------ |
+| type      | 'warning' \| 'blue' \| 'error' \| 'success' \| 'neutral4' | 必填 | 圆点颜色类型 |
+| children  | React.ReactNode                                           | —    | 右侧文案     |
+| className | string                                                    | —    | 容器类名     |
+
+```tsx
+<IStatusIndicator type="success">正常</IStatusIndicator>
+<IStatusIndicator type="error">异常</IStatusIndicator>
+```
+
+---
+
+#### `ISort`
+
+表头排序图标，点击在 default → asc → desc → default 循环。
+
+| Props             | 类型                         | 默认      | 说明                       |
+| ----------------- | ---------------------------- | --------- | -------------------------- |
+| value             | 'asc' \| 'desc' \| 'default' | —         | 受控                       |
+| defaultValue      | SortValue                    | 'default' | 非受控初始                 |
+| direction         | 'asc' \| 'desc'              | 'asc'     | 第一次点击先升序还是先降序 |
+| onChange          | (value: SortValue) => void   | —         | 状态变化                   |
+| style / className | —                            | —         | 图标样式                   |
+
+表头排序时在 columns 的 title 或 render 中配合使用。示例：`<ISort value={sort} onChange={setSort} />`。
+
+---
+
+#### `IEmpty`
+
+空状态图+文案。
+
+| Props             | 类型   | 默认       | 说明     |
+| ----------------- | ------ | ---------- | -------- |
+| title             | string | 'No Data'  | 文案     |
+| src               | string | 库内默认图 | 图片 URL |
+| className / style | —      | —          | 容器样式 |
+
+```tsx
+<IEmpty title="暂无数据" />
+<IEmpty title="无搜索结果" src="/custom-empty.svg" />
+```
+
+---
+
+#### `IUpload`
+
+上传区域 + 文件列表，支持受控 fileList 与 requestApi 上传。
+
+| Props            | 类型                                      | 默认              | 说明                                         |
+| ---------------- | ----------------------------------------- | ----------------- | -------------------------------------------- |
+| mode             | 'button' \| 'drag'                        | 'button'          | 按钮或拖拽                                   |
+| fileList         | FileItem[]                                | —                 | 受控列表                                     |
+| onChange         | (fileList: FileItem[]) => void            | —                 | 列表变化                                     |
+| requestApi       | (formData: FormData) => Promise<FileItem> | —                 | 上传接口，不传则只选不传                     |
+| accept           | string                                    | —                 | 如 ".jpg,.png"                               |
+| maxCount         | number                                    | 10                | 最大文件数                                   |
+| maxFileSize      | number                                    | 5                 | 单文件最大 MB                                |
+| multiple         | boolean                                   | —                 | 多选                                         |
+| disabled         | boolean                                   | —                 | 禁用                                         |
+| hiddenUploadArea | boolean                                   | —                 | 只显示列表不显示上传区                       |
+| onRemove         | (file: FileItem) => void                  | —                 | 删除                                         |
+| onPreview        | (file: FileItem) => void                  | —                 | 预览                                         |
+| buttonText       | string                                    | 'Click to Upload' | 按钮文案                                     |
+| dragText         | string                                    | —                 | 拖拽区文案                                   |
+| fileFieldName    | string                                    | 'file'            | FormData 字段名                              |
+| showUploadList   | boolean                                   | true              | 是否显示列表                                 |
+| customMessage    | (message: IUploadMessagePayload) => void  | —                 | 传入则不自弹 ISnackbar，由业务处理结构化提示 |
+
+**FileItem**：`{ fileName?, url?, loading?, id?, name?, path?, rawFile? }`。
+
+**IUploadMessagePayload**（可判别联合）：`uploadFailed`（fileName、tempId?）|
+`invalidAccept`（accept）| `maxCountReached`（maxCount）|
+`maxCountPartial`（maxCount、remainingSlots）|
+`fileSizeExceeded`（fileName、maxFileSize）。
+
+---
+
+#### `IDatePicker`
+
+日期选择，带浮动标签，继承 antd
+DatePickerProps。额外：`title?`、`required?`、`showFooter?`。
+
+**IDatePicker.RangePicker**：支持 `title`、`required`，value/onChange 为
+`[dayjs, dayjs]`。示例：`<IDatePicker.RangePicker title="日期范围" value={range} onChange={setRange} />`。
+
+#### `ITimePicker`
+
+时间选择，继承 antd TimePickerProps。默认 format `'h:mm'`。额外：`showFooter?`。
+
+**ITimePicker.RangePicker**：用法同 antd
+TimeRangePicker，value/onChange 为时间范围。示例：`<ITimePicker.RangePicker value={timeRange} onChange={setTimeRange} />`。
+
+---
+
+#### `ITimeline`
+
+基于 Ant Design `Timeline`，继承 `TimelineProps`（`items`、`mode`、`pending`
+等）。
+
+```tsx
+<ITimeline
+  items={[
+    { children: '创建 2024-01-01' },
+    { children: '处理中', color: 'blue' },
+    { children: '完成' },
+  ]}
+/>
+```
+
+---
+
+#### `IRate`
+
+基于 Ant Design `Rate`，继承
+`RateProps`（`value`、`onChange`、`count`、`allowHalf`、`character` 等）。
+
+```tsx
+<IRate allowHalf value={score} onChange={setScore} />
+```
+
+---
+
+#### `ITransfer`
+
+基于 Ant Design `Transfer`，泛型
+`ITransferProps<T extends TransferItem>`，继承 antd
+`TransferProps`（`dataSource`、`targetKeys`、`onChange`、`render`、`titles`
+等）。
+
+```tsx
+<ITransfer
+  dataSource={list}
+  targetKeys={keys}
+  onChange={setKeys}
+  render={item => item.title}
+/>
+```
+
+---
+
+#### `IColorPicker`
+
+基于 Ant Design `ColorPicker`（antd 5.x），继承
+`ColorPickerProps`（`value`、`onChange`、`format`、`presets`、`disabledAlpha`
+等）。
+
+```tsx
+<IColorPicker value={color} onChange={(_, hex) => setColor(hex)} />
+```
+
+---
+
+#### `IImagePreview`
+
+基于 antd `Image` 的预览封装：`src`
+必填；支持两种展示形态。**导出类型**：`IImagePreviewProps`、`IImagePreviewVariant`。
+
+| Props             | 类型                                                      | 默认     | 说明                                                                                                     |
+| ----------------- | --------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| src               | string                                                    | 必填     | 图片地址                                                                                                 |
+| variant           | `'name'` \| `'image'`                                     | `'name'` | `name`：仅展示文件名按钮（`IButton` underline-compact），点击打开预览；`image`：直接展示缩略图，点击预览 |
+| name              | string                                                    | —        | `variant='name'` 时建议传入；未传时占位为 `Unnamed image`                                                |
+| buttonProps       | `Omit<IButtonProps, 'onClick' \| 'children'>`             | —        | 仅 `variant='name'` 时作用于文件名按钮                                                                   |
+| className / style | —                                                         | —        | 外层容器；`variant='image'` 时作用于 Image                                                               |
+| 其他              | 除 `src`、`preview`、`className`、`style` 外的 ImageProps | —        | 如 `alt`、`fallback` 等透传至 antd Image                                                                 |
+
+内部用受控 `preview.visible` 打开 antd 预览层。
+
+```tsx
+<IImagePreview src={url} name="合同扫描件.pdf" />
+<IImagePreview variant="image" src={url} width={80} />
+```
+
+---
+
+### Feedback 组件
+
+#### `ITooltip`
+
+基于 Ant Design Tooltip，支持三种视觉类型与“仅溢出时显示”。
+
+| Props        | 类型                                 | 默认      | 说明                                             |
+| ------------ | ------------------------------------ | --------- | ------------------------------------------------ |
+| title        | React.ReactNode \| (() => ReactNode) | —         | 提示内容                                         |
+| type         | 'default' \| 'warning' \| 'error'    | 'default' | 样式类型                                         |
+| arrow        | boolean                              | false     | 显示箭头（仅 type='error' 时有效）               |
+| ellipsis     | boolean                              | false     | true 时仅当子元素内容溢出省略时才显示 tooltip    |
+| ellipsisLine | number                               | 1         | 溢出行数（多行省略），仅 ellipsis 为 true 时生效 |
+| placement    | TooltipProps['placement']            | 'top'     | 方位                                             |
+
+其余继承 antd
+TooltipProps（如 overlayClassName、rootClassName、classNames、trigger 等）。ellipsis 时子元素必须单一 React 元素（会被 cloneElement 加 ref 和省略样式）。
+
+```tsx
+<ITooltip title="提示文字" placement="top">悬停我</ITooltip>
+<ITooltip type="error" arrow title="错误提示"><span>字段</span></ITooltip>
+<ITooltip ellipsis ellipsisLine={2} title={longText}><div className="cell">{longText}</div></ITooltip>
+```
+
+---
+
+#### `IInfo`
+
+信息条：左侧图标 + 文案，用于表单说明或结果提示。
+
+| Props             | 类型                                        | 默认   | 说明                               |
+| ----------------- | ------------------------------------------- | ------ | ---------------------------------- |
+| type              | 'warning' \| 'info' \| 'error' \| 'success' | 'info' | 图标与背景色                       |
+| children          | React.ReactNode                             | 必填   | 文案                               |
+| icon              | React.ReactNode                             | —      | 自定义图标，不传则用 type 对应图标 |
+| className / style | —                                           | —      | 容器样式                           |
+
+```tsx
+<IInfo type="info">普通说明</IInfo>
+<IInfo type="success">操作成功</IInfo>
+<IInfo type="warning">请注意</IInfo>
+<IInfo type="error">错误信息</IInfo>
+```
+
+---
+
+#### `IPopover`
+
+基于 Ant Design Popover，title/content/footer 分区展示，arrow=false。
+
+| Props    | 类型            | 默认 | 说明     |
+| -------- | --------------- | ---- | -------- |
+| title    | React.ReactNode | —    | 标题区   |
+| content  | React.ReactNode | —    | 内容区   |
+| footer   | React.ReactNode | —    | 底部区   |
+| children | ReactNode       | 必填 | 触发元素 |
+
+其余继承 PopoverProps（如 placement、open、onOpenChange、trigger、classNames 等）。
+
+```tsx
+<IPopover title="标题" content="内容" footer={<IButton>确定</IButton>}>
+  <span>点击</span>
+</IPopover>
+```
+
+---
+
+#### `ISnackbar`
+
+全局轻提示，基于 antd message，静态方法调用。导出类型
+`SnackbarType`、`ISnackbarConfig`。
+
+| 方法                                          | 说明     |
+| --------------------------------------------- | -------- |
+| ISnackbar.success(content, durationOrConfig?) | 成功     |
+| ISnackbar.error(content, durationOrConfig?)   | 错误     |
+| ISnackbar.warning(content, durationOrConfig?) | 警告     |
+| ISnackbar.loading(content, durationOrConfig?) | 加载     |
+| ISnackbar.open(config)                        | 完整配置 |
+
+**ISnackbarConfig**：继承 antd ArgsProps，含
+`type?: SnackbarType`、`content`、`duration`、`onClose`、`icon` 等。
+
+```tsx
+ISnackbar.success('保存成功');
+ISnackbar.error('操作失败', 3);
+ISnackbar.open({ type: 'success', content: '自定义', duration: 3 });
+```
+
+---
+
+#### `ISpin`
+
+基于 Ant Design `Spin` 的加载中组件，统一使用组件库的 `spinner-light`
+图标，可通过 `iconSize` 精细控制图标像素大小。
+
+| Props     | 类型                            | 默认      | 说明                                                                           |
+| --------- | ------------------------------- | --------- | ------------------------------------------------------------------------------ |
+| iconSize  | number                          | —         | 自定义加载图标像素大小，会覆盖 `size` 对应的默认大小（16/24/32）               |
+| size      | 'small' \| 'default' \| 'large' | 'default' | 同 antd Spin 的 `size`，控制整体尺寸及默认图标大小                             |
+| indicator | React.ReactNode                 | 内置图标  | 自定义指示器，不传时使用内置的 `<IIcon name="spinner-light" />` 图标           |
+| 其他      | SpinProps                       | —         | 其余属性同 antd `Spin`（如 `spinning`、`tip`、`delay`、`wrapperClassName` 等） |
+
+```tsx
+// 包裹内容的加载态
+<ISpin spinning={loading}>
+  <div>内容加载中...</div>
+</ISpin>
+
+// 仅展示一个居中的 loading 图标
+<ISpin spinning iconSize={32} tip="Loading..." />
+```
+
+---
+
+#### `IProgress`
+
+基于 Ant Design `Progress`，在 `ProgressProps` 基础上扩展：`type` 除 antd 支持的
+`line` | `circle` | `dashboard` 外，还支持
+**`semi-dashboard`**（半环仪表盘样式，内部映射为 `type="dashboard"`
+并套用主题色与默认尺寸等）。另提供 **`label`**：在未自定义 `format` 且
+`type='semi-dashboard'` 时，作为环心百分比下方的辅助文案。
+
+| Props | 类型                                                          | 默认 | 说明                                       |
+| ----- | ------------------------------------------------------------- | ---- | ------------------------------------------ |
+| type  | `IProgressType`（含 `'semi-dashboard'`）                      | —    | `semi-dashboard` 为组件库扩展类型          |
+| label | React.ReactNode                                               | —    | 半环仪表盘默认 format 时的下方文案         |
+| 其他  | 同 antd Progress（percent、status、strokeColor、showInfo 等） | —    | `type` 非 `semi-dashboard` 时直接透传 antd |
+
+导出类型：`IProgressProps`、`IProgressType`。
+
+```tsx
+<IProgress percent={30} />
+<IProgress type="semi-dashboard" percent={72} label="完成度" />
+```
+
+---
+
+### Migrate 组件（待迁移/特定业务）
+
+以下为业务/迁移用组件，列出各组件的 Props 与用法，便于在其他项目无源码时直接使用。
+
+---
+
+#### `IAutoComplete`
+
+基于 antd AutoComplete 的样式封装，Props 继承
+`AutoCompleteProps<string>`，支持 ref（RefSelectProps）。用法同 antd
+AutoComplete。
+
+```tsx
+<IAutoComplete options={[{ value: 'a' }]} onSelect={v => {}} />
+```
+
+---
+
+#### `IAvatarDisplay`
+
+头像展示：有 `url` 直接显示；有 `id` 则通过 `getFileUrl({ id })`
+取 URL 后显示。加载中/失败时显示占位（首字母或 fallback）。
+
+| Props           | 类型                                                  | 默认     | 说明                                |
+| --------------- | ----------------------------------------------------- | -------- | ----------------------------------- |
+| id              | string \| number                                      | —        | 头像 ID，需配合 getFileUrl 拉取 URL |
+| url             | string                                                | —        | 直接使用图片 URL，不请求            |
+| alt             | string                                                | 'avatar' | 图片 alt                            |
+| placeholderText | string                                                | —        | 占位显示首字母，不传为 '?'          |
+| shape           | 'circle' \| 'square'                                  | 'square' | 形状                                |
+| size            | number \| 'large' \| 'small' \| 'default'             | —        | 尺寸，也可用 style.width/height     |
+| getFileUrl      | (params: { id: string \| number }) => Promise<string> | —        | 用 id 换 URL，有 id 时必传          |
+| fallback        | React.ReactNode                                       | —        | 加载失败或无图时的占位              |
+| className/style | —                                                     | —        | 样式                                |
+
+```tsx
+<IAvatarDisplay url={user.avatarUrl} alt={user.name} shape="circle" size={40} />
+<IAvatarDisplay id={user.avatarId} getFileUrl={api.getFileUrl} placeholderText={user.name} />
+```
+
+---
+
+#### `IAvatarUploader`
+
+头像上传，兼容 Form.Item（value 为上传后的文件 ID，onChange 回传 ID）。使用自定义上传逻辑，需传
+`uploadFile`。
+
+| Props      | 类型                                                               | 默认 | 说明                               |
+| ---------- | ------------------------------------------------------------------ | ---- | ---------------------------------- |
+| value      | string                                                             | —    | 当前头像文件 ID（受控）            |
+| onChange   | (value: string) => void                                            | —    | 上传成功后回传文件 ID              |
+| getFileUrl | (params: { id: string }) => Promise<string>                        | —    | 用 ID 换图片 URL，用于展示已有头像 |
+| uploadFile | (file: File, options?: { onProgress? }) => Promise<{ id: string }> | 必填 | 上传接口，返回 { id }              |
+| 其他       | UploadProps (antd)                                                 | —    | 如 disabled 等                     |
+
+限制：JPG/PNG，单张 <
+10MB；内部用 ISnackbar 提示。listType 为 picture-circle，无上传列表。
+
+```tsx
+<Form.Item name="avatarId" label="头像">
+  <IAvatarUploader getFileUrl={api.getFileUrl} uploadFile={api.uploadFile} />
+</Form.Item>
+```
+
+---
+
+#### `ICloseModal`
+
+带警告图标的关闭确认弹窗，取消/确认两个按钮；右上角关闭可走 closeClick 或 onCancel。
+
+| Props        | 类型       | 默认      | 说明                     |
+| ------------ | ---------- | --------- | ------------------------ |
+| isOpen       | boolean    | 必填      | 是否显示                 |
+| onCancel     | () => void | 必填      | 取消/关闭回调            |
+| onConfirm    | () => void | 必填      | 确认回调                 |
+| modalLoading | boolean    | false     | 确认按钮 loading         |
+| title        | string     | —         | 标题                     |
+| content      | string     | —         | 正文                     |
+| cancelTxt    | string     | 'Cancel'  | 取消按钮文案             |
+| confirmTxt   | string     | 'Confirm' | 确认按钮文案             |
+| closeClick   | () => void | —         | 点击右上角关闭时优先调用 |
+| centered     | boolean    | false     | 垂直居中                 |
+| zIndex       | number     | 1100      | 层级                     |
+
+```tsx
+<ICloseModal
+  isOpen={open}
+  onCancel={() => setOpen(false)}
+  onConfirm={handleClose}
+  title="关闭"
+  content="确定关闭？"
+  confirmTxt="确定"
+/>
+```
+
+---
+
+#### `IConfirmModal`
+
+二次确认弹窗：顶部右侧 **`close` 图标**与行为同「取消」（调用 `onCancel`）；中部
+**`warning-regular`** 大图标；`Modal` **固定**
+`maskClosable={false}`、`closable={false}`。
+
+| Props          | 类型                      | 默认  | 说明                                                                                                    |
+| -------------- | ------------------------- | ----- | ------------------------------------------------------------------------------------------------------- |
+| isOpen         | boolean                   | 必填  | 是否显示                                                                                                |
+| onCancel       | () => void                | —     | 取消/关闭（点关闭图标或取消按钮）                                                                       |
+| onOk           | () => void                | —     | 确认按钮回调                                                                                            |
+| confirmLoading | boolean                   | false | 确认按钮 loading                                                                                        |
+| title          | string                    | —     | 标题                                                                                                    |
+| content        | string                    | —     | 正文；无则不渲染正文区                                                                                  |
+| cancel         | string                    | —     | 取消按钮文案                                                                                            |
+| confirm        | string                    | —     | 确认按钮文案                                                                                            |
+| reverseButtons | boolean                   | false | `false`：左取消、右确认；`true`：左确认、右取消（样式槽位仍左/右对应，见下行 variant 默认）             |
+| confirmVariant | 同 `IButton` 的 `variant` | —     | 确认钮 `IButton` 变体；**不传时**：`reverseButtons` 为 `false` 默认 `warning`，为 `true` 默认 `outline` |
+| cancelVariant  | 同 `IButton` 的 `variant` | —     | 取消钮变体；**不传时**：`reverseButtons` 为 `false` 默认 `outline`，为 `true` 默认 `warning`            |
+| centered       | boolean                   | false | 垂直居中                                                                                                |
+| zIndex         | number                    | 1100  | 层级                                                                                                    |
+
+```tsx
+<IConfirmModal
+  isOpen={open}
+  onCancel={() => setOpen(false)}
+  onOk={handleDelete}
+  title="删除"
+  content="确定删除？"
+  cancel="取消"
+  confirm="删除"
+  reverseButtons
+/>
+```
+
+---
+
+#### `IFilterSelect`
+
+Popover + 列表形式的多选/单选，关闭时才触发 onChange。触发器为带 filter 图标的块。
+
+| Props    | 类型                               | 默认 | 说明                                     |
+| -------- | ---------------------------------- | ---- | ---------------------------------------- |
+| options  | { label: string; value: string }[] | 必填 | 选项列表                                 |
+| value    | string[]                           | —    | 受控选中值                               |
+| onChange | (value: string[]) => void          | —    | 弹窗关闭且值变化时触发                   |
+| multiple | boolean                            | —    | true 多选，false 单选（单选可清空为 []） |
+
+```tsx
+<IFilterSelect
+  options={[{ label: 'A', value: 'a' }]}
+  value={vals}
+  onChange={setVals}
+  multiple
+/>
+```
+
+---
+
+#### `IInfoModal`
+
+仅一个确认按钮的信息弹窗，点确认或关闭图标都会触发 onOk。
+
+| Props   | 类型                | 默认 | 说明                |
+| ------- | ------------------- | ---- | ------------------- |
+| isOpen  | boolean             | 必填 | 是否显示            |
+| title   | string \| ReactNode | 必填 | 标题                |
+| content | string \| ReactNode | 必填 | 内容                |
+| onOk    | () => void          | —    | 点击确认/关闭时回调 |
+| okText  | string              | 'OK' | 确认按钮文案        |
+| zIndex  | number              | —    | 弹窗层级            |
+
+```tsx
+<IInfoModal
+  isOpen={open}
+  title="提示"
+  content="操作成功"
+  onOk={() => setOpen(false)}
+/>
+```
+
+---
+
+#### `ILinkedModelSelect`
+
+分组多选：按分组（如不同币种）选多个 option，value 为
+`Record<分组value, 选项value[]>`。触发器显示已选摘要，关闭 Popover 时触发 onChange。
+
+| Props     | 类型                                                                        | 默认 | 说明                                                       |
+| --------- | --------------------------------------------------------------------------- | ---- | ---------------------------------------------------------- |
+| labelName | string                                                                      | 必填 | 触发器上展示的标签名                                       |
+| keyName   | string                                                                      | 必填 | 唯一 key，onChange 时带回便于识别                          |
+| groups    | ILinkedModelGroup[]                                                         | 必填 | 分组，每项 { label, value, options: ILinkedModelOption[] } |
+| value     | ILinkedModelValue                                                           | —    | 受控，形如 { [groupValue]: [optionValue, ...] }            |
+| onChange  | ({ keyName, value }: { keyName: string; value: ILinkedModelValue }) => void | —    | 关闭或清空时触发                                           |
+
+类型：`ILinkedModelOption`：{ label, value, description?
+}；`ILinkedModelGroup`：{ label, value, options
+}；`ILinkedModelValue`：`Partial<Record<string, string[]>>`。
+
+```tsx
+<ILinkedModelSelect
+  labelName="模型"
+  keyName="model"
+  groups={[
+    { label: 'USD', value: 'usd', options: [{ label: 'M1', value: 'm1' }] },
+  ]}
+  value={selected}
+  onChange={({ value }) => setSelected(value)}
+/>
+```
+
+---
+
+#### `IRoundSelect`
+
+圆角胶囊风格的多选/单选，Popover 内选项；关闭时（或单选选中时）触发 onChange。
+
+| Props     | 类型                                                               | 默认       | 说明                                      |
+| --------- | ------------------------------------------------------------------ | ---------- | ----------------------------------------- |
+| options   | { label: string; value: string \| boolean }[]                      | 必填       | 选项，value 会转成 string 比较            |
+| labelName | string                                                             | 必填       | 触发器上展示的标签                        |
+| keyName   | string                                                             | 必填       | 唯一 key，onChange 时带回                 |
+| value     | string[]                                                           | —          | 受控选中值（选项 value 转 string 的数组） |
+| onChange  | ({ keyName, value }: { keyName: string; value: string[] }) => void | —          | 值变化时触发                              |
+| mode      | 'multiple' \| 'single'                                             | 'multiple' | 多选或单选，单选选中即关闭并触发 onChange |
+
+```tsx
+<IRoundSelect
+  labelName="状态"
+  keyName="status"
+  options={[
+    { label: '启用', value: '1' },
+    { label: '禁用', value: '0' },
+  ]}
+  value={vals}
+  onChange={({ value }) => setVals(value)}
+  mode="multiple"
+/>
+```
+
+---
+
+#### Deprecated 组件（不用于新页面）
+
+以下组件仅作兼容保留，新页面请用替代组件。
+
+| 组件         | 说明     | 替代                     |
+| ------------ | -------- | ------------------------ |
+| CustomDrawer | 旧抽屉   | IDrawer                  |
+| CustomInput  | 旧输入框 | IInput / IAmountInput 等 |
+| CustomTab    | 旧 Tab   | ITab                     |
+
+---
+
+## 二、CSS 变量与公共 Class（common.less）
+
+来源：`investment-fe-ui/styles/common`。在业务项目中引入后，这些变量定义在
+`:root` 下，任意样式表中可直接使用 `var(--变量名)`。
+
+```css
+/* Padding */
+--padding-xsmall: 4px;
+--padding-small: 8px;
+--padding-regular: 16px;
+--padding-large: 24px;
+--padding-xlarge: 32px;
+
+/* Border Radius */
+--radius-small: 4px;
+--radius-medium: 8px;
+--radius-regular: 10px;
+--radius-large: 12px;
+--radius-xl: 16px;
+--radius-2xl: 20px;
+--radius-3xl: 24px;
+--border-radius-base: var(--radius-small);
+
+/* Spacing */
+--spacing-xsmall: 4px;
+--spacing-regular: 8px;
+--spacing-large: 12px;
+--spacing-xl: 16px;
+--spacing-2xl: 20px;
+--spacing-3xl: 24px;
+--spacing-4xl: 32px;
+--spacing-5xl: 40px;
+```
+
+### 公共 CSS Class
+
+- **.CommonScrollbar**：Mixin/Class，统一滚动条样式（Webkit +
+  Firefox）。在 common 中已对 `*` 应用。
+- **.TextOverflow**：Mixin/Class，单行截断（`overflow: hidden; text-overflow: ellipsis; white-space: nowrap;`）。在需要处对节点加该类或混入。
+
+---
+
+## 三、主题系统（themes）
+
+来源：`investment-fe-ui/themes`（会加载 advisor.less、nise.less）。在业务项目入口或根布局引入一次；根节点加类名切换主题。
+
+**根节点类名**：
+
+- 品牌 + 亮色：`advisor light-theme` 或 `nise light-theme`
+- 品牌 + 暗色：`advisor dark-theme` 或 `nise dark-theme`
+
+```html
+<div class="advisor light-theme">
+  <!-- 页面内容 -->
+</div>
+```
+
+**主题暴露的 CSS 变量（还原 Figma 时用变量名即可，无需记色值）**：
+
+| 用途      | 变量名                                                                                                                                                                                                                                              |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 背景      | `--schemes-background-background`、`--schemes-background-on-background`                                                                                                                                                                             |
+| 主色      | `--schemes-primary-primary`、`--schemes-primary-primary-1`～`10`、`--schemes-primary-on-primary`                                                                                                                                                    |
+| 蓝色      | `--schemes-blue-blue`、`--schemes-blue-blue-1`、`--schemes-blue-blue-8`、`--schemes-blue-on-blue`                                                                                                                                                   |
+| 中性      | `--schemes-neutral-neutral-1`～`6`                                                                                                                                                                                                                  |
+| 描边      | `--schemes-outlines-outline`、`--schemes-outlines-outline-variant`                                                                                                                                                                                  |
+| 语义      | `--schemes-error-error`、`--schemes-error-error-1`、`--schemes-error-error-8`、`--schemes-error-on-error`                                                                                                                                           |
+| 成功      | `--schemes-success-success`、`--schemes-success-success-1`～`9`、`--schemes-success-on-success`                                                                                                                                                     |
+| 警告      | `--schemes-warning-warning`、`--schemes-warning-warning-1`、`5`、`8`、`--schemes-warning-on-warning`                                                                                                                                                |
+| 次要      | `--schemes-secondary-secondary`、`--schemes-secondary-secondary-1`、`8`、`--schemes-secondary-on-secondary`                                                                                                                                         |
+| 阴影/遮罩 | `--scrim`、`--scrim-pc`、`--schemes-shadows-scrim`、`--schemes-shadows-scrim-pc`、`--schemes-shadows-shadow`                                                                                                                                        |
+| 状态层    | `--schemes-state-layers-primary-4/8/16/20/30`、`--schemes-state-layers-white-4/8/16/24/40`、`--schemes-state-layers-black-4/8/16`、`--schemes-state-layers-error-8/16`、`--schemes-state-layers-warning-8/16`、`--schemes-state-layers-blue-4/8/16` |
+
+颜色、边框、背景等还原时一律使用上表变量名，例如：`color: var(--schemes-background-on-background);`、`border-color: var(--schemes-outlines-outline);`。
+
+---
+
+## 四、字体排版（typography.less）— 还原 Figma 必用
+
+来源：`@import 'investment-fe-ui/styles/typography';`。字体
+**Poppins**，字重 Regular(400) / Medium(500) / Bold(600)。
+
+**重要**：在 Less 中应使用**混入调用**（无参数），不要手写 font-family/font-size/line-height。写法示例：`.Body-Standard-Regular();`（注意末尾括号）。
+
+### Figma 注释与混入名对照表
+
+Figma 或设计稿注释中的“层级名”与 typography 混入名对应关系如下，还原时按注释选混入即可：
+
+| Figma / 设计注释                                                 | Less 混入（在 class 内调用）                                                                                              |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Display/Large/Bold                                               | `.Display-Large-Bold();`                                                                                                  |
+| Display/Large/Medium                                             | `.Display-Large-Medium();`                                                                                                |
+| Display/Standard/Bold                                            | `.Display-Standard-Bold();`                                                                                               |
+| Display/Standard/Medium                                          | `.Display-Standard-Medium();`                                                                                             |
+| Headline/H1/Regular、H1/Medium、H1/Bold                          | `.Headline-H1-Regular();` / `.Headline-H1-Medium();` / `.Headline-H1-Bold();`                                             |
+| Headline/H2～H7 同理                                             | `.Headline-H2-Regular();` … `.Headline-H7-Bold();`（每级均有 Regular/Medium/Bold）                                        |
+| Body/Large/Regular、Medium、Bold                                 | `.Body-Large-Regular();` / `.Body-Large-Medium();` / `.Body-Large-Bold();`                                                |
+| Body/Standard/Regular、Medium、Bold                              | `.Body-Standard-Regular();` / `.Body-Standard-Medium();` / `.Body-Standard-Bold();`                                       |
+| Body/Small/Regular、Medium、Bold                                 | `.Body-Small-Regular();` / `.Body-Small-Medium();` / `.Body-Small-Bold();`                                                |
+| Body/XS/Regular、Bold                                            | `.Body-XS-Regular();` / `.Body-XS-Bold();`                                                                                |
+| Body/XXS/Regular、Bold                                           | `.Body-XSS-Regular();` / `.Body-XSS-Bold();`                                                                              |
+| Underline/h7/Medium、Large/Medium、Standard/Medium、Small/Medium | `.Underline-H7-Medium();` / `.Underline-Large-Medium();` / `.Underline-Standard-Medium();` / `.Underline-Small-Medium();` |
+| Caption/Regular                                                  | `.Caption-Regular();`                                                                                                     |
+
+### 混入名一览（复制用）
+
+```
+.Display-Large-Bold  .Display-Large-Medium  .Display-Standard-Bold  .Display-Standard-Medium
+.Headline-H1-Regular  .Headline-H1-Medium  .Headline-H1-Bold
+.Headline-H2-Regular  .Headline-H2-Medium  .Headline-H2-Bold
+.Headline-H3-Regular  .Headline-H3-Medium  .Headline-H3-Bold
+.Headline-H4-Regular  .Headline-H4-Medium  .Headline-H4-Bold
+.Headline-H5-Regular  .Headline-H5-Medium  .Headline-H5-Bold
+.Headline-H6-Regular  .Headline-H6-Medium  .Headline-H6-Bold
+.Headline-H7-Regular  .Headline-H7-Medium  .Headline-H7-Bold
+.Body-Large-Regular  .Body-Large-Medium  .Body-Large-Bold
+.Body-Standard-Regular  .Body-Standard-Medium  .Body-Standard-Bold
+.Body-Small-Regular  .Body-Small-Medium  .Body-Small-Bold
+.Body-XS-Regular  .Body-XS-Bold  .Body-XSS-Regular  .Body-XSS-Bold
+.Underline-H7-Medium  .Underline-Large-Medium  .Underline-Standard-Medium  .Underline-Small-Medium
+.Caption-Regular
+```
+
+还原示例：Figma 标注为“Body/Standard/Regular”且颜色为 `#131313` 时，Less 写为：
+
+```less
+.yourClass {
+  .Body-Standard-Regular();
+  color: var(--schemes-background-on-background);
+}
+```
+
+---
+
+## 五、SVG 图标
+
+通过 `<IIcon name="图标名" />` 使用，所有可用名称（`IconName` 类型）：
+
+```
+accounts, accounts-and-security, add, add-card, alarm,
+arrow-down, arrow-down-select, arrow-left, arrow-right,
+arrow-right-down, arrow-right-top, arrow-right-up,
+attachment, australia, back, bank-default, bank-fill,
+bell-simple, buildings, calendar, calendar-default, calendar-fill,
+camera, cancel-regular, card, card-transfer,
+caret-down-regular, caret-left-regular, caret-right-regular, caret-up-regular,
+chart-pie-slice-fill, chart-pie-slice-regular,
+check, check-circle, check-circle-bold, check-circle-fill, check-circle-regular,
+check-read, check-regular, checkBoxCheckedIcon, checkBoxMinusIcon,
+clapperboard-edit, clipboard, clipboard-check,
+close, close-regular, cloud-upload, company, convert, copy, course-up, create,
+danger-circle, delete, deposit, deposit-regular, dialog-2, dialog2,
+document-add, documents, dollar, dollar-minimalistic,
+dots-three-regular, dots-three-vertical-bold, dots-three-vertical-regular,
+download, edit, edit-solid, email-regular, emotion-happy, error-circle, external-link,
+eye-closed, eye-solid, face-id, feedback,
+file, file-favourite, file-send, file-text-default, file-text-fill,
+filter, fingerprint,
+flag-albania, flag-australia, flag-brazil, flag-canada, flag-china,
+flag-euro, flag-france, flag-indonesia, flag-malaysia, flag-new-zealand,
+flag-south-korea, flag-thailand, flag-united-kingdom, flag-united-states, flag-vietnam,
+folder-with-files, forbidden-circle, gallery, history,
+home-default, home-fill, hourglass-regular,
+info-circle, info-circle-dialog, info-circle-fill, info-circle-regular, info-circlebold,
+keyboard, layer-layers-1, layer-layers-2, layers-list, left-go-back,
+list-minimalistic-expanded-regular, list-minimalistic-shrunk-regular,
+loading, lock, log-out, logo-dark, magnifying-glass, menu,
+minus-regular, minus-white, more, notification-unread-lines,
+paper-clip, password, payid, phone-regular, pie-chart-3, pin-code,
+plus, plus-regular, presentation-graph-default, presentation-graph-fill, psp,
+rebalance, rebalance-expand, rebalance-fill, rebalance-hide,
+rebalance-icon, rebalance-regular, reblance-close,
+refresh, require, search, security, security2, send, send-2, setting,
+share-fat, share-icon, sidebar-minimalistic,
+sort-icon-ascending, sort-icon-default, sort-icon-descending,
+spinner-circle, spinner-dark, spinner-light, square-top-down, star, success-circle,
+support, swapright, switch, tabs-home-active,
+tooltip-arrow-default, tooltip-arrow-error, tooltip-arrow-warning,
+transfer-vertical, trash-can, tuning, undo-left-square, united-states, upload,
+user, user-bold, user-group, user-plus-default, user-plus-variant2, user-regular,
+users-group-rounded-fill, users-group-rounded-regular,
+verified-check-bold-duotone, verified-check-fill, verified-check-regular, verified-checkfailed,
+wallet, warn-icon, warning, warning-bold, warning-fill, warning-regular, withdrwal-regular
+```
+
+---
+
+## 六、工具函数（utils）
+
+从 `investment-fe-ui`
+解构使用，**依赖 dayjs**（业务项目需安装）。表格中为完整签名与用法，便于在没有源码时直接对照。
+
+| 函数/常量                              | 签名 / 类型                                                                     | 说明与示例                                                                                                                                                                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **formatAmount**                       | `(amount: number, precision?: number) => string`                                | 千分位+小数，默认 2 位。`formatAmount(1234567.89)` → `"1,234,567.89"`；`formatAmount(1234567.89, 0)` → `"1,234,568"`                                                                                                                      |
+| **COMMON_DATE_FORMAT**                 | `'DD MMM YYYY, h:mm A'`                                                         | 如 "21 Jan 2026, 5:12 PM"                                                                                                                                                                                                                 |
+| **COMMON_DATE_FORMAT_WITHOUT_TIME**    | `'DD MMM YYYY'`                                                                 | 仅日期                                                                                                                                                                                                                                    |
+| **COMMON_TIME_FORMAT**                 | `'h:mm A'`                                                                      | 如 "5:12 PM"                                                                                                                                                                                                                              |
+| **COMMON_TIME_FORMAT_WITHOUT_SECONDS** | `'h:mm'`                                                                        | 时分无秒                                                                                                                                                                                                                                  |
+| **formatDate**                         | `(date: Date \| number \| string, format?: string) => string`                   | 基于 dayjs。`formatDate(new Date())`；`formatDate(ts, 'YYYY-MM-DD')`                                                                                                                                                                      |
+| **downloadFileByUrl**                  | `(url: string, filename?: string) => void`                                      | 新窗口打开下载，可选文件名                                                                                                                                                                                                                |
+| **downloadBinaryFile**                 | `(blob: Blob, filename: string) => void`                                        | 当前页下载 Blob                                                                                                                                                                                                                           |
+| **getFileNameParts**                   | `(fileName: string) => { name: string; extension: string }`                     | `getFileNameParts('doc.pdf')` → `{ name: 'doc', extension: '.pdf' }`                                                                                                                                                                      |
+| **generateRandomString**               | `(length?: number) => string`                                                   | 默认 16，字母数字                                                                                                                                                                                                                         |
+| **formatFileSize**                     | `(bytes: number, decimals?: number) => string`                                  | `formatFileSize(1234567)` → `"1.18 MB"`，默认 2 位小数                                                                                                                                                                                    |
+| **getUrlParam**                        | `(name: string, url?: string) => string \| null`                                | 取当前或指定 URL 的 query 参数                                                                                                                                                                                                            |
+| **setUrlParams**                       | `(params: Record<string, string>, replace?: boolean) => void`                   | 设置 query，replace 为 true 时 replaceState                                                                                                                                                                                               |
+| **deleteUrlParams**                    | `(names: string[], replace?: boolean) => void`                                  | 删除指定 query 参数                                                                                                                                                                                                                       |
+| **maskPhone**                          | `(phone: string, options?: MaskRangeOptions) => string`                         | 手机号脱敏。不传 options 默认前 3 后 4：`maskPhone('13812345678')` → `"138****5678"`；可传 `{ prefixLength, suffixLength }` 指定保留前/后位数：`maskPhone('13812345678', { prefixLength: 3, suffixLength: 3 })` → `"138*****678"`         |
+| **maskIdCard**                         | `(idCard: string, options?: MaskRangeOptions) => string`                        | 身份证脱敏。不传 options 默认前 6 后 4：`maskIdCard('110101199001011234')` → `"110101********1234"`；可传 `{ prefixLength, suffixLength }` 指定保留前/后位数。类型 `MaskRangeOptions`: `{ prefixLength?: number; suffixLength?: number }` |
+| **copyToClipboard**                    | `(text: string) => Promise<boolean>`                                            | 复制到剪贴板                                                                                                                                                                                                                              |
+| **getCssVars**                         | `(varName?: string, element?: HTMLElement) => string \| Record<string, string>` | 不传 varName 返回全部变量；传则返回该变量值；element 默认 document.documentElement                                                                                                                                                        |
+
+引入示例：
+
+```ts
+import {
+  formatAmount,
+  formatDate,
+  COMMON_DATE_FORMAT,
+  COMMON_DATE_FORMAT_WITHOUT_TIME,
+  getUrlParam,
+  setUrlParams,
+  maskPhone,
+  maskIdCard,
+  type MaskRangeOptions,
+  copyToClipboard,
+  getCssVars,
+  downloadFileByUrl,
+  downloadBinaryFile,
+  getFileNameParts,
+  generateRandomString,
+  formatFileSize,
+  deleteUrlParams,
+} from 'investment-fe-ui';
+```

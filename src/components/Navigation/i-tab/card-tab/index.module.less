@@ -1,0 +1,118 @@
+@import '@/styles/typography';
+
+.cardTabsContainer {
+  // 底部边框线 - 仅作用于 card 类型 Tabs
+  :global(.ant-tabs-card > .ant-tabs-nav::before) {
+    border-bottom: 1px solid var(--schemes-outlines-outline-variant);
+  }
+
+  // 仅为第一个 Tab 添加左侧边距（只影响 card Tabs）
+  :global(.ant-tabs-card > .ant-tabs-nav .ant-tabs-tab:first-child) {
+    margin-left: 24px;
+  }
+  :global(.ant-tabs-card > .ant-tabs-nav .ant-tabs-tab + .ant-tabs-tab) {
+    margin-left: 0 !important;
+  }
+
+  // 清除 Nav 容器上的干扰边距（限定在 card Tabs）
+  :global(.ant-tabs-card > .ant-tabs-nav) {
+    margin-right: 0 !important;
+  }
+
+  // 修复 Nav Wrap 的空间分配和裁剪（限定在 card Tabs）
+  :global(.ant-tabs-card .ant-tabs-nav-wrap) {
+    flex: 1;
+    min-width: 0;
+    margin-right: 0 !important; // 清除 16px margin-right 干扰
+    overflow: hidden !important; // 强制裁剪溢出
+    padding-right: 0 !important;
+  }
+
+  // Nav Operations 的 padding 干扰（限定在 card Tabs）
+  :global(.ant-tabs-card .ant-tabs-nav-operations) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    flex-shrink: 0;
+  }
+
+  :global(.ant-tabs-card > .ant-tabs-nav .ant-tabs-tab) {
+    background-color: var(--schemes-background-background);
+    border-top-color: transparent !important;
+    border-left-color: transparent !important;
+    border-right-color: transparent !important;
+    border-bottom-color: var(--schemes-outlines-outline-variant) !important;
+    padding: 9px 16px !important;
+  }
+
+  :global(.ant-tabs-card > .ant-tabs-nav .ant-tabs-tab-active) {
+    border-top-color: var(--schemes-outlines-outline-variant) !important;
+    border-left-color: var(--schemes-outlines-outline-variant) !important;
+    border-right-color: var(--schemes-outlines-outline-variant) !important;
+    border-bottom-color: transparent !important;
+  }
+  // ink-bar 颜色仅作用于 card Tabs 顶层 Nav，避免影响内嵌 Line Tabs
+  :global(.ant-tabs-card > .ant-tabs-nav .ant-tabs-ink-bar) {
+    background: var(--schemes-outlines-outline-variant) !important;
+  }
+
+  // 仅修改 card Tabs 顶层 Nav 的文字样式，避免污染内层 Tabs
+  :global(.ant-tabs-card > .ant-tabs-nav .ant-tabs-tab-btn) {
+    .Body-Standard-Regular();
+    color: var(--schemes-background-on-background) !important;
+    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    span {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      &::after {
+        content: attr(data-label);
+        display: block;
+        height: 0;
+        visibility: hidden;
+        overflow: hidden;
+        user-select: none;
+        pointer-events: none;
+        font-weight: @font-weight-bold;
+      }
+    }
+  }
+
+  // Active 样式 - 文字颜色（限定在 card Tabs 顶层 Nav）
+  :global(
+    .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab-active .ant-tabs-tab-btn
+  ) {
+    font-weight: @font-weight-bold;
+    color: var(--schemes-background-on-background) !important;
+    text-shadow: none !important;
+  }
+
+  :global(
+    .ant-tabs-card
+      > .ant-tabs-nav
+      .ant-tabs-tab:not(.ant-tabs-tab-disabled):not(.ant-tabs-tab-active)
+  ) {
+    &:active,
+    &:hover {
+      :global(.ant-tabs-tab-btn) {
+        color: var(--schemes-primary-primary) !important;
+      }
+    }
+  }
+
+  :global(
+    .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab-disabled .ant-tabs-tab-btn
+  ) {
+    color: var(--schemes-neutral-neutral-4) !important;
+    cursor: not-allowed;
+  }
+
+  :global(.ant-tabs-card > .ant-tabs-nav .ant-tabs-tab-remove) {
+    color: var(--schemes-background-on-background);
+    font-size: 13px;
+  }
+}

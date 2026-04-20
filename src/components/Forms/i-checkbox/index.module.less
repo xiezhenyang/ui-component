@@ -1,0 +1,185 @@
+@import '@/styles/typography.less';
+
+// 常规尺寸
+.iCheckboxRegular {
+  .Body-Standard-Regular();
+  color: var(--schemes-background-on-background);
+
+  :global {
+    /* 隐藏默认 √ */
+    .ant-checkbox-inner::after {
+      display: none;
+    }
+
+    .ant-checkbox-checked {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* 选中态：用自定义图标 */
+    .ant-checkbox-checked .ant-checkbox-inner {
+      border: none;
+      display: inline-block;
+      padding: 2px;
+      background-color: transparent;
+      background-color: var(--schemes-primary-primary);
+      background-image: url('@/assets/svgs/checkBoxCheckedIcon.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      // 常规图标大小
+      background-size: 12px 12px;
+      // 图标出现的动效
+      transition:
+        background-color 0.3s,
+        background-image 0.3s;
+    }
+
+    // 未选中 禁用状态下的背景色
+    .ant-checkbox-disabled .ant-checkbox-inner {
+      background-color: var(--schemes-background-background);
+      border-color: var(--schemes-outlines-outline-variant);
+    }
+
+    // 选中 禁用状态下的背景色
+    .ant-checkbox-checked.ant-checkbox-disabled .ant-checkbox-inner {
+      background-color: var(--schemes-primary-primary-2);
+      border-color: var(--schemes-primary-primary-2);
+    }
+
+    // 禁用状态下的字体颜色
+    .ant-checkbox-disabled + span {
+      color: var(--schemes-neutral-neutral-4);
+    }
+  }
+}
+
+.iCheckboxRegular:hover {
+  :global {
+    // 未选中态 hover效果（排除禁用状态）
+    .ant-checkbox:not(.ant-checkbox-checked):not(.ant-checkbox-disabled):hover
+      .ant-checkbox-inner {
+      background-color: var(--schemes-state-layers-primary-16);
+    }
+
+    // 选中态 hover效果（排除禁用状态）
+    .ant-checkbox-checked:not(.ant-checkbox-disabled) .ant-checkbox-inner {
+      background-color: var(--schemes-primary-primary-4) !important;
+      border-color: var(--schemes-primary-primary-4) !important;
+    }
+  }
+}
+
+// 小尺寸
+.iCheckboxSmall {
+  .Body-Small-Regular();
+  color: var(--schemes-background-on-background);
+
+  :global {
+    /* 隐藏默认 √ */
+    .ant-checkbox-inner::after {
+      display: none;
+    }
+
+    .ant-checkbox-checked {
+      width: 12px;
+      height: 12px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ant-checkbox-inner {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* 选中态：用自定义图标 */
+    .ant-checkbox-checked .ant-checkbox-inner {
+      border: none;
+      display: inline-block;
+      padding: 2px;
+      background-color: transparent;
+      background-color: var(--schemes-primary-primary);
+      background-image: url('@/assets/svgs/checkBoxCheckedIcon.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      // 图标大小
+      background-size: 8px 8px;
+      // 图标出现的动效
+      transition:
+        background-color 0.3s,
+        background-image 0.3s;
+    }
+
+    // 未选中态 禁用状态下的背景色
+    .ant-checkbox-disabled .ant-checkbox-inner {
+      background-color: var(--schemes-background-background);
+      border-color: var(--schemes-outlines-outline-variant);
+    }
+
+    // 选中 禁用状态下的背景色
+    .ant-checkbox-checked.ant-checkbox-disabled .ant-checkbox-inner {
+      background-color: var(--schemes-primary-primary-2);
+      border-color: var(--schemes-primary-primary-2);
+    }
+
+    // 禁用状态下的字体颜色
+    .ant-checkbox-disabled + span {
+      color: var(--schemes-neutral-neutral-4);
+    }
+  }
+}
+
+.iCheckboxSmall:hover {
+  :global {
+    // 未选中态 hover效果（排除禁用状态）
+    .ant-checkbox:not(.ant-checkbox-checked):not(.ant-checkbox-disabled):hover
+      .ant-checkbox-inner {
+      background-color: var(--schemes-state-layers-primary-16);
+    }
+
+    // 选中态 hover效果（排除禁用状态）
+    .ant-checkbox-checked:not(.ant-checkbox-disabled) .ant-checkbox-inner {
+      background-color: var(--schemes-primary-primary-4) !important;
+      border-color: var(--schemes-primary-primary-4) !important;
+    }
+  }
+}
+
+// error 状态
+.iCheckboxError {
+  :global {
+    .ant-checkbox-checked .ant-checkbox-inner {
+      background-color: var(--schemes-error-error) !important;
+    }
+
+    .ant-checkbox-inner {
+      border-color: var(--schemes-error-error) !important;
+    }
+  }
+}
+
+// indeterminate 状态
+.iCheckboxIndeterminate {
+  :global {
+    /* 选中态：用自定义图标 */
+    .ant-checkbox-checked .ant-checkbox-inner {
+      background-image: url('@/assets/svgs/checkBoxMinusIcon.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    // 禁用状态
+    .ant-checkbox-disabled .ant-checkbox-inner {
+      background-image: url('@/assets/svgs/checkBoxMinusIcon.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-color: var(--schemes-primary-primary-2);
+    }
+  }
+}
+
+.group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-regular);
+}

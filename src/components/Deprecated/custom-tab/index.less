@@ -1,0 +1,78 @@
+.tabs-container {
+  // 底部边框线
+  .ant-tabs-nav::before {
+    border-bottom: 1px solid var(--schemes-outlines-outline-variant);
+  }
+
+  // 仅为第一个 Tab 添加左侧边距
+  .ant-tabs-tab:first-child {
+    margin-left: 24px;
+  }
+
+  // 清除 Nav 容器上的干扰边距
+  .ant-tabs-nav {
+    margin-right: 0 !important;
+  }
+
+  // 修复 Nav Wrap 的空间分配和裁剪
+  .ant-tabs-nav-wrap {
+    flex: 1;
+    min-width: 0;
+    margin-right: 0 !important; // 清除 16px margin-right 干扰
+    overflow: hidden !important; // 强制裁剪溢出
+    padding-right: 0 !important;
+  }
+
+  // Nav Operations 的 padding 干扰
+  .ant-tabs-nav-operations {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    flex-shrink: 0;
+  }
+
+  .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab {
+    background-color: var(--schemes-background-background);
+    border-top-color: transparent !important;
+    border-left-color: transparent !important;
+    border-right-color: transparent !important;
+    border-bottom-color: var(--schemes-outlines-outline-variant) !important;
+  }
+
+  .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab-active {
+    border-top-color: var(--schemes-outlines-outline-variant) !important;
+    border-left-color: var(--schemes-outlines-outline-variant) !important;
+    border-right-color: var(--schemes-outlines-outline-variant) !important;
+    border-bottom-color: transparent !important;
+  }
+
+  .ant-tabs .ant-tabs-ink-bar {
+    background: var(--schemes-outlines-outline-variant) !important;
+  }
+
+  .ant-tabs-tab-btn {
+    font-weight: 400;
+    color: var(--schemes-background-on-background) !important;
+    white-space: nowrap;
+  }
+
+  .ant-tabs-tab-active .ant-tabs-tab-btn {
+    font-weight: 600;
+    color: var(--schemes-background-on-background) !important;
+    text-shadow: none !important;
+  }
+
+  .ant-tabs-tab {
+    &:active,
+    &:hover {
+      .ant-tabs-tab-btn {
+        color: var(--schemes-background-on-background); // 确保文字颜色不变
+      }
+    }
+  }
+
+  .ant-tabs-tab-remove {
+    color: var(--schemes-background-on-background);
+    font-size: 13px;
+  }
+}

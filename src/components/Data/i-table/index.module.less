@@ -1,0 +1,283 @@
+@import '@/styles/typography.less';
+@import '@/styles/common.less';
+
+.tableBox {
+  width: 100%;
+  border: 1px solid var(--schemes-outlines-outline-variant);
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  .loadingBox {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .paginationBox {
+    min-height: 58px;
+    flex-shrink: 0;
+    width: 100%;
+    border-top: 1px solid var(--schemes-outlines-outline-variant);
+    padding: var(--spacing-large, 12px) var(--spacing-regular, 8px)
+      var(--spacing-large, 12px) var(--spacing-large, 12px);
+    display: flex;
+    align-items: center;
+  }
+
+  :global {
+    // 表头样式
+    .ant-table-thead > tr > th {
+      .Body-Standard-Medium();
+      padding: var(--spacing-large) var(--spacing-xl);
+      background: var(--schemes-neutral-neutral-2);
+      border-bottom: 1px solid var(--schemes-outlines-outline-variant);
+      height: 48px;
+      color: var(--schemes-background-on-background);
+    }
+
+    // 带复选框的表头与普通表头 padding 统一（12px 16px），内容左对齐
+    .ant-table-thead > tr > th.ant-table-selection-column {
+      padding: var(--spacing-large) var(--spacing-xl);
+      text-align: left;
+    }
+
+    // 带复选框的 td 与普通 td padding 统一（5px 16px），内容左对齐
+    .ant-table-tbody > tr > td.ant-table-selection-column {
+      padding: 5px var(--spacing-xl);
+      text-align: left;
+    }
+
+    // 隐藏表头分割线
+    .ant-table-thead > tr > th::before {
+      display: none;
+    }
+
+    // tbody样式
+    .ant-table-tbody > tr > td {
+      .Body-Standard-Regular();
+      padding: 5px var(--spacing-xl);
+      background: var(--schemes-background-background);
+      border-bottom: 1px solid var(--schemes-outlines-outline-variant);
+      height: 50px;
+      color: var(--schemes-background-on-background);
+      // 仅保留背景色的过渡效果（Hover体验），禁用边框/阴影的过渡（避免黑线闪烁）
+      transition:
+        background-color 0.2s,
+        background 0.2s !important;
+    }
+
+    // 隐藏最后一行的底部边框
+    .ant-table-tbody > tr:last-child > td {
+      border-bottom: none;
+    }
+    // antd 展开行折叠后会残留 display:none 的 tr（.ant-table-expanded-row）作为 :last-child
+    // 导致真正的最后数据行边框未被隐藏；用 :has() 精准匹配该场景，仅当最后一个子元素
+    // 是隐藏的展开行时，才对其前一行（真实最后数据行）去掉底部边框
+    .ant-table-tbody:has(> tr:last-child.ant-table-expanded-row[style*="display: none"]) > tr:nth-last-child(2) > td {
+      border-bottom: none;
+    }
+
+    // 多选checkbox半选状态样式
+    .ant-checkbox-indeterminate .ant-checkbox-inner,
+    .ant-checkbox-indeterminate:hover .ant-checkbox-inner {
+      background: var(--schemes-primary-primary);
+      border-color: var(--schemes-primary-primary);
+      --ant-color-primary: var(--schemes-primary-primary);
+      --ant-color-primary-hover: var(--schemes-primary-primary);
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 16px;
+        height: 16px;
+        background-color: transparent;
+        background-image: url('@/assets/svgs/minus-regular.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        border: none;
+        filter: brightness(0) invert(1); // 将图标变为白色
+      }
+    }
+
+    // selections下拉箭头图标
+    .ant-table-selection-extra {
+      margin-left: 40px;
+      margin-top: 4.5px;
+
+      .anticon {
+        width: 14px;
+        height: 14px;
+        display: block;
+        background-color: var(--schemes-outlines-outline);
+        mask-image: url('@/assets/svgs/rebalance-expand.svg');
+        mask-size: contain;
+        mask-repeat: no-repeat;
+        mask-position: center;
+        -webkit-mask-image: url('@/assets/svgs/rebalance-expand.svg');
+        -webkit-mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+
+        svg {
+          display: none;
+        }
+      }
+    }
+
+    // 选择列内容区：覆盖 Ant Design 默认 width 36px 为 16px
+    .ant-table-selection-column .ant-table-selection {
+      display: flex;
+      align-items: center;
+      width: 16px;
+      min-width: 16px;
+    }
+
+    // 解决固定列滚动条产生时有根白线的问题
+    .ant-table-wrapper .ant-table-cell-scrollbar:not([rowspan]) {
+      box-shadow: none;
+    }
+
+    // 隐藏测量单元格，避免空状态下挤压表格内容
+    .ant-table-measure-row {
+      visibility: collapse;
+    }
+
+    // 统一滚动条样式
+    .ant-table-content,
+    .ant-table-body {
+      .CommonScrollbar();
+    }
+  }
+}
+
+// selections下拉菜单样式（通过 ConfigProvider dropdown.className 限定作用域）
+.iTableDropdown {
+  :global {
+    .ant-dropdown-menu {
+      overflow: hidden;
+      padding: 1px;
+      border-radius: 10px;
+      background: var(--schemes-neutral-neutral-1);
+      box-shadow:
+        0 0 0 0.5px var(--schemes-outlines-outline-variant) inset,
+        0 10px 24px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .ant-dropdown-menu-item {
+      .Body-Standard-Regular();
+      padding: 4px 11px;
+      height: 44px;
+      min-width: 140px;
+      display: flex;
+      align-items: center;
+      color: var(--schemes-background-on-background);
+
+      &:hover {
+        background: var(--schemes-neutral-neutral-2);
+      }
+    }
+  }
+}
+
+// 空状态：修复固定右列表头为纵向滚动条预留 right(如 10px) 导致的右侧空白块
+.emptyTableBox {
+  :global {
+    .ant-table-thead > tr > th.ant-table-cell-fix-right {
+      right: 0 !important;
+    }
+  }
+}
+
+// 固定表头模式
+.fixedHeader {
+  height: 100%;
+
+  :global {
+    .ant-table-wrapper {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .ant-spin-nested-loading {
+      height: 100%;
+    }
+
+    .ant-spin-container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ant-table {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ant-table-container {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ant-table-header {
+      flex-shrink: 0;
+    }
+
+    .ant-table-body {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    // 让空状态的盒子也继承高度（仅空状态时生效）
+    .ant-table-content:has(.ant-table-placeholder),
+    .ant-table-content:has(.ant-table-placeholder) table {
+      height: 100%;
+    }
+
+    // 空状态垂直居中
+    .ant-table-placeholder {
+      height: 100%;
+
+      .ant-table-cell {
+        height: 100%;
+        vertical-align: middle;
+      }
+    }
+  }
+}
+
+// 固定表头 + 自适应高度模式（数据量少时，表格高度自适应内容）
+.fixedHeader.autoHeight {
+  height: auto;
+  max-height: 100%;
+}
+
+// expandable 展开模式：展开图标列后的第一列去除 padding-left
+.hasExpandable {
+  :global {
+    .ant-table-thead > tr > .ant-table-row-expand-icon-cell + th,
+    .ant-table-tbody > tr > .ant-table-row-expand-icon-cell + td {
+      padding-left: 0;
+    }
+  }
+}

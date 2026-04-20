@@ -1,0 +1,448 @@
+@import '@/styles/typography.less';
+
+.datePickerInput {
+  width: 100%;
+}
+
+.datePickerInput:global(.ant-picker) {
+  height: 44px;
+  border-radius: var(--radius-regular, 10px);
+  border: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+  padding: 14px 12px;
+  background: transparent !important;
+  .Border();
+  :global(.ant-picker-input) > input {
+    .Body-Standard-Regular();
+    color: var(--schemes-background-on-background);
+    &::placeholder {
+      color: var(--schemes-neutral-neutral-5);
+    }
+  }
+
+  :global(.ant-picker-suffix) {
+    color: var(--schemes-neutral-neutral-5);
+  }
+}
+
+.calendarSeparator {
+  .Body-Standard-Regular();
+}
+
+.rangePickerInput:global(.ant-picker-range) {
+  height: 44px;
+  // min-width: 300px;
+  border-radius: var(--radius-regular, 10px);
+  border: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+  padding: 14px 12px;
+  background: transparent !important;
+
+  .Border();
+
+  :global(.ant-picker-input) > input {
+    .Body-Standard-Regular();
+    color: var(--schemes-background-on-background);
+    &::placeholder {
+      color: var(--schemes-neutral-neutral-5);
+    }
+  }
+
+  :global(.ant-picker-active-bar) {
+    background: var(--schemes-primary-primary);
+  }
+
+  :global(.ant-picker-separator) {
+    color: var(--schemes-neutral-neutral-5);
+  }
+
+  :global(.ant-picker-suffix) {
+    color: var(--schemes-neutral-neutral-5);
+  }
+}
+
+.Border {
+  &:hover:not(:global(.ant-picker-focused)) {
+    border: 1px solid var(--schemes-neutral-neutral-5);
+    box-shadow: inset 0 0 0 1px var(--schemes-neutral-neutral-5);
+  }
+  &:global(.ant-picker-focused) {
+    border: 1px solid var(--schemes-primary-primary);
+    box-shadow: inset 0 0 0 1px var(--schemes-primary-primary);
+  }
+}
+
+// clear btn style
+.ClearBtn {
+  // Now Button
+  .ant-picker-now {
+    a {
+      color: var(--schemes-primary-primary);
+      .Body-Standard-Medium();
+      &:hover {
+        color: var(--schemes-primary-primary);
+      }
+    }
+  }
+
+  // OK Button
+  .ant-picker-ok {
+    button {
+      background: transparent;
+      color: var(--schemes-primary-primary);
+      box-shadow: none;
+      border: none;
+      padding: 0;
+      height: auto;
+      .Body-Standard-Medium();
+
+      &:hover {
+        color: var(--schemes-primary-primary) !important;
+        background: transparent !important;
+      }
+
+      &:disabled {
+        color: var(--schemes-neutral-neutral-4);
+        background: transparent;
+      }
+
+      div {
+        display: none;
+      }
+    }
+  }
+}
+
+// Cell Styling
+.CellStyling {
+  // Cell Styling
+  .ant-picker-cell {
+    padding: 0;
+
+    .ant-picker-cell-inner {
+      display: flex;
+      width: 28px;
+      height: 28px;
+      padding: 1px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    // Today
+    &.ant-picker-cell-today {
+      .ant-picker-cell-inner {
+        border-radius: var(--radius-medium, 8px);
+        border: 1px solid var(--schemes-primary-primary, #041eb3);
+        background: transparent;
+        &::before {
+          display: none !important;
+        }
+      }
+    }
+
+    // Selected
+    &.ant-picker-cell-selected {
+      .ant-picker-cell-inner {
+        border-radius: var(--radius-medium, 8px);
+        background: var(--schemes-primary-primary, #041eb3);
+      }
+    }
+
+    // Range Hover/Selected
+    &.ant-picker-cell-range-start,
+    &.ant-picker-cell-range-end {
+      .ant-picker-cell-inner {
+        background: var(--schemes-primary-primary);
+        color: #fff;
+      }
+
+      // &:not(.ant-picker-cell-range-start-single):not(
+      //     .ant-picker-cell-range-end-single
+      //   ) {
+      //   &::before {
+      //     // background: var(--schemes-primary-primary-1) !important;
+      //     // background: var(
+      //     //   --schemes-primary-primary-16,
+      //     //   rgba(46, 91, 255, 0.16)
+      //     // ) !important;
+      //   }
+      // }
+
+      .ant-picker-cell-in-range:not(.ant-picker-cell-disabled):before,
+      .ant-picker-cell-range-start:not(.ant-picker-cell-disabled):before,
+      .ant-picker-cell-range-end:not(.ant-picker-cell-disabled):before {
+        background-color: red;
+      }
+    }
+
+    &.ant-picker-cell-in-range {
+      &::before {
+        // background: var(--schemes-primary-primary-1) !important;
+      }
+    }
+
+    &::before {
+      height: 28px;
+    }
+  }
+}
+
+// TimePanelColumn
+.TimePanelColumn {
+  .ant-picker-time-panel-column {
+    width: 60px;
+    border: none !important;
+
+    &:last-child {
+      border-right: none;
+    }
+
+    // Hide scrollbar but keep functionality
+    &::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    > li.ant-picker-time-panel-cell {
+      padding: 0;
+      margin: 0;
+      margin-inline: 0;
+      height: 28px;
+      .ant-picker-time-panel-cell-inner {
+        display: flex;
+        width: 60px;
+        height: 28px;
+        padding: 0 var(--radius-xl);
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        align-self: stretch;
+        border-radius: 0;
+      }
+
+      &:hover {
+        background: transparent;
+        .ant-picker-time-panel-cell-inner {
+          background: var(--schemes-primary-primary-2);
+        }
+      }
+    }
+
+    // Selected State
+    > li.ant-picker-time-panel-cell-selected {
+      .ant-picker-time-panel-cell-inner {
+        // background: var(--schemes-primary-primary-1);
+        color: var(--schemes-background-on-background);
+
+        .Body-Standard-Regular();
+      }
+    }
+  }
+}
+
+// DatePicker Popup
+.IDatePickerPopup {
+  :global {
+    .ant-picker-cell:hover:not(.ant-picker-cell-in-view):not(
+        .ant-picker-cell-disabled
+      )
+      .ant-picker-cell-inner,
+    .ant-picker-cell:hover:not(.ant-picker-cell-selected):not(
+        .ant-picker-cell-range-start
+      ):not(.ant-picker-cell-range-end):not(.ant-picker-cell-disabled)
+      .ant-picker-cell-inner {
+      color: var(--schemes-primary-on-primary, #f1f7ff);
+      background: var(--schemes-primary-primary, #041eb3) !important;
+    }
+
+    .ant-picker-panel-container {
+      display: flex;
+      width: 280px;
+      flex-direction: column;
+      align-items: flex-start;
+
+      border-radius: 10px;
+      border: 1px solid var(--schemes-outlines-outline-variant);
+
+      /* Menu */
+      box-shadow:
+        0 0 0 0.5px var(--schemes-outlines-outline-variant) inset,
+        0 10px 24px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .ant-picker-datetime-panel-container {
+      width: calc(280px + 168px);
+    }
+
+    // Calendar Panel
+    .ant-picker-date-panel {
+      width: 100%;
+    }
+
+    // Month Panel
+    .ant-picker-month-panel {
+      width: 100%;
+
+      .ant-picker-cell-inner {
+        width: 100% !important;
+      }
+    }
+
+    // Year Panel
+    .ant-picker-year-panel {
+      width: 100%;
+      .ant-picker-cell-inner {
+        width: 100% !important;
+      }
+    }
+
+    .ant-picker-decade-panel {
+      width: 100%;
+      .ant-picker-cell-inner {
+        width: 100% !important;
+      }
+    }
+
+    // Header styling
+    .ant-picker-header {
+      border-bottom: 0.5px solid var(--schemes-outlines-outline-variant);
+      button {
+        color: var(--schemes-neutral-neutral-6);
+      }
+
+      .ant-picker-header-view {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+        height: 40px;
+        button {
+          color: var(--schemes-background-on-background);
+          text-align: center;
+
+          .Body-Standard-Medium();
+
+          &:hover {
+            color: var(--schemes-primary-primary);
+          }
+        }
+      }
+    }
+
+    // Calendar Content
+    .ant-picker-body {
+      padding: var(--spacing-regular, 8px) var(--spacing-large, 12px);
+    }
+
+    // Calendar Content
+    .ant-picker-content {
+      th {
+        text-align: center;
+        .Body-Standard-Regular();
+      }
+    }
+
+    .CellStyling();
+
+    // Time Column
+    .TimePanelColumn();
+
+    .ClearBtn();
+  }
+}
+
+// RangePicker Popup
+.IRangePickerPopup {
+  .calendar-separator {
+    background-color: red;
+    width: 100px;
+    .Body-Standard-Regular();
+  }
+  :global {
+    .ant-picker-range-arrow {
+      display: none !important;
+    }
+
+    // showTime
+    .ant-picker-datetime-panel-container {
+      display: inline-flex;
+      width: calc(408px + 56px) !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+
+      border-radius: 10px;
+      border: 1px solid var(--schemes-outlines-outline-variant);
+      background: var(--schemes-background-background);
+
+      /* Menu */
+      box-shadow:
+        0 0 0 0.5px var(--schemes-outlines-outline-variant) inset,
+        0 10px 24px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .ant-picker-panel-container {
+      display: flex;
+      width: 560px;
+      flex-direction: column;
+      align-items: flex-start;
+
+      border-radius: 10px;
+      border: 1px solid var(--schemes-outlines-outline-variant);
+
+      /* Menu */
+      box-shadow:
+        0 0 0 0.5px var(--schemes-outlines-outline-variant) inset,
+        0 10px 24px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .ant-picker-date-panel {
+      width: 100%;
+    }
+
+    .ant-picker-month-panel {
+      width: 100%;
+    }
+
+    .ant-picker-year-panel {
+      width: 100%;
+    }
+
+    // Header styling
+    .ant-picker-header {
+      border-bottom: 0.5px solid var(--schemes-outlines-outline-variant);
+      button {
+        color: var(--schemes-neutral-neutral-6);
+      }
+
+      .ant-picker-header-view {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+        height: 40px;
+        button {
+          color: var(--schemes-background-on-background);
+          text-align: center;
+
+          .Body-Standard-Medium();
+
+          &:hover {
+            color: var(--schemes-primary-primary);
+          }
+        }
+      }
+    }
+
+    // Time Column
+    .TimePanelColumn();
+
+    // Cell Styling
+    .CellStyling();
+
+    .ClearBtn();
+  }
+}
+
+.icon {
+  color: var(--schemes-neutral-neutral-5);
+  font-size: 16px;
+}

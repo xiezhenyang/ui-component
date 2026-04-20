@@ -1,0 +1,47 @@
+@import '@/styles/common.less';
+
+// .spinWrapper {
+//   // 使用 Flex 布局确保图标和文字垂直居中且不重叠
+//   display: flex !important;
+//   flex-direction: column;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 8px; // 使用 gap 控制图标与文字间距
+
+//   :global {
+//     // 重置 ant-spin-dot 的默认定位，确保它在 Flex 容器中正常流式布局
+//     .ant-spin-dot {
+//       display: block !important; // 确保显示
+//       position: relative !important;
+//       top: auto !important;
+//       left: auto !important;
+//       bottom: auto !important;
+//       right: auto !important;
+//       margin: 0 !important;
+//       line-height: 1 !important; // 避免 line-height 导致额外高度
+//     }
+
+//     // 调整文字位置
+//     .ant-spin-text {
+//       position: relative !important;
+//       top: auto !important;
+//       padding-top: 0 !important; // 移除内边距，统一由 gap 控制
+//       text-shadow: none;
+//     }
+//   }
+// }
+
+.spinIcon {
+  display: inline-flex;
+  animation: spin 1s linear infinite;
+  line-height: 1; // 确保图标高度准确
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

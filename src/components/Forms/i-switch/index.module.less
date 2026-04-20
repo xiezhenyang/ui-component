@@ -1,0 +1,135 @@
+/* 外层自定义水波纹容器，只包裹 ISwitch */
+:global(.iswitch-ripple-wrapper) {
+  position: relative;
+  display: inline-flex;
+}
+
+/* 内部 antd Switch 本身的“开关样式”（关闭时） */
+:global(.iswitch-core.ant-switch) {
+  position: relative; /* 让水波纹只跟随开关本体 */
+  background: var(--iswitch-off-bg, var(--schemes-neutral-neutral-4, #b4b9bf));
+}
+
+/* 尺寸：避免与 antd size 冲突，使用 switchSize 控制 */
+:global(.iswitch-core.iswitch-size-small.ant-switch) {
+  --iswitch-w: 36px;
+  --iswitch-h: 20px;
+  --iswitch-pad: 2px;
+  --iswitch-handle: 16px;
+  width: var(--iswitch-w);
+  min-width: var(--iswitch-w);
+  height: var(--iswitch-h);
+}
+
+:global(.iswitch-core.iswitch-size-middle.ant-switch) {
+  --iswitch-w: 48px;
+  --iswitch-h: 20px;
+  --iswitch-pad: 2px;
+  --iswitch-handle: 16px;
+  width: var(--iswitch-w);
+  min-width: var(--iswitch-w);
+  height: var(--iswitch-h);
+}
+
+:global(.iswitch-core.iswitch-size-large.ant-switch) {
+  --iswitch-w: 44px;
+  --iswitch-h: 24px;
+  --iswitch-pad: 2px;
+  --iswitch-handle: 20px;
+  width: var(--iswitch-w);
+  min-width: var(--iswitch-w);
+  height: var(--iswitch-h);
+}
+
+/* 中等尺寸：关闭态文案位置微调 */
+:global(
+  .iswitch-core.iswitch-size-middle.ant-switch .ant-switch-inner-unchecked
+) {
+  margin-top: -21px;
+}
+
+/* 中等尺寸：开启态文案最小高度 */
+:global(
+  .iswitch-core.iswitch-size-middle.ant-switch
+    .ant-switch-inner
+    .ant-switch-inner-checked
+) {
+  min-height: 20px !important;
+  height: 20px !important;
+  line-height: 20px !important;
+}
+
+/* 中等尺寸：关闭态文案高度固定（避免回到 antd 默认 22px） */
+:global(
+  .iswitch-core.iswitch-size-middle.ant-switch
+    .ant-switch-inner
+    .ant-switch-inner-unchecked
+) {
+  min-height: 20px !important;
+  height: 20px !important;
+  line-height: 20px !important;
+}
+
+
+:global(.iswitch-core.iswitch-size-small.ant-switch .ant-switch-handle),
+:global(.iswitch-core.iswitch-size-middle.ant-switch .ant-switch-handle),
+:global(.iswitch-core.iswitch-size-large.ant-switch .ant-switch-handle) {
+  width: var(--iswitch-handle);
+  height: var(--iswitch-handle);
+  top: var(--iswitch-pad);
+  inset-inline-start: var(--iswitch-pad);
+}
+
+/* 手柄本体（antd v5 使用 ::before 作为圆形）强制圆角与尺寸 */
+:global(.iswitch-core.iswitch-size-small.ant-switch .ant-switch-handle::before),
+:global(.iswitch-core.iswitch-size-middle.ant-switch .ant-switch-handle::before),
+:global(.iswitch-core.iswitch-size-large.ant-switch .ant-switch-handle::before) {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+}
+
+:global(
+  .iswitch-core.iswitch-size-small.ant-switch.ant-switch-checked
+    .ant-switch-handle
+),
+:global(
+  .iswitch-core.iswitch-size-middle.ant-switch.ant-switch-checked
+    .ant-switch-handle
+),
+:global(
+  .iswitch-core.iswitch-size-large.ant-switch.ant-switch-checked
+    .ant-switch-handle
+) {
+  inset-inline-start: calc(100% - var(--iswitch-handle) - var(--iswitch-pad));
+}
+
+/* 内部 antd Switch 本身的“开关样式”（开启时） */
+:global(.iswitch-core.ant-switch-checked) {
+  background:
+    linear-gradient(
+      0deg,
+      var(--schemes-state-layers-white-16, rgba(255, 255, 255, 0.16)) 0%,
+      var(--schemes-state-layers-white-16, rgba(255, 255, 255, 0.16)) 100%
+    ),
+    var(--iswitch-on-bg, var(--schemes-success-success, #0a9706));
+}
+
+/* 关闭 hover 时的额外高亮效果，保持与常态一致 */
+:global(.iswitch-core.ant-switch:hover:not(.ant-switch-disabled)) {
+  background: var(--iswitch-off-bg, var(--schemes-neutral-neutral-4, #b4b9bf));
+  box-shadow: none;
+}
+
+/* 开启状态下也不需要 hover 额外效果 */
+:global(.iswitch-core.ant-switch-checked:hover:not(.ant-switch-disabled)) {
+  background:
+    linear-gradient(
+      0deg,
+      var(--schemes-state-layers-white-16, rgba(255, 255, 255, 0.16)) 0%,
+      var(--schemes-state-layers-white-16, rgba(255, 255, 255, 0.16)) 100%
+    ),
+    var(--iswitch-on-bg, var(--schemes-success-success, #0a9706));
+  box-shadow: none;
+}
+

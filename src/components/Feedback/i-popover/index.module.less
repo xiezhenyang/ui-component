@@ -1,0 +1,70 @@
+@import '@/styles/typography.less';
+
+.popoverOverlay {
+  :global {
+    // 隐藏默认箭头
+    .ant-popover-arrow {
+      display: none;
+    }
+
+    .ant-popover-inner {
+      display: flex;
+      width: 260px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0;
+
+      border-radius: 10px;
+      background: var(--schemes-background-background, #fff);
+      box-shadow:
+        0 0 0 0.5px var(--schemes-outlines-outline-variant, #d4dade) inset,
+        0 10px 24px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .ant-popover-title {
+      padding: 0;
+      margin: 0;
+      align-self: stretch;
+    }
+
+    .ant-popover-inner-content {
+      padding: 0;
+      align-self: stretch;
+    }
+  }
+}
+
+.popoverTitle {
+  display: flex;
+  padding: 16px 16px 12px 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+
+  color: var(--schemes-background-on-background, #131313);
+  .Body-Large-Bold();
+}
+
+.popoverTitlePlaceholder {
+  height: 16px;
+}
+
+.popoverBody {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 16px 16px;
+  align-self: stretch;
+
+  .popoverContent {
+    color: var(--schemes-background-on-background, #131313);
+    .Body-Standard-Regular();
+  }
+
+  .popoverFooter {
+    margin-top: 16px;
+    color: var(--schemes-neutral-neutral-6, #5f6367);
+    .Body-Small-Regular();
+  }
+}

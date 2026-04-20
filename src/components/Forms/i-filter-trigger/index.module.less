@@ -1,0 +1,190 @@
+@import '@/styles/typography.less';
+@import '@/styles/common.less';
+
+.selectSearchWrapper {
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+}
+
+.selectTrigger {
+  height: 34px;
+  padding: 8px 12px;
+  border-radius: var(--radius-xl, 16px);
+  border: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    border: 1px solid var(--schemes-primary-primary, #338cff);
+    background: var(--schemes-state-layers-primary-8, rgba(4, 30, 179, 0.08));
+
+    .labelName {
+      color: var(--schemes-primary-primary, #338cff);
+
+      &.labelNameWithValue {
+        color: var(--schemes-primary-primary, #338cff);
+      }
+    }
+
+    .arrowIcon {
+      color: var(--schemes-primary-primary, #338cff);
+    }
+
+    .selectedValuesBox {
+      color: var(--schemes-neutral-neutral-6, #5f6367);
+      .selectedValues {
+        color: var(--schemes-primary-primary, #338cff);
+      }
+    }
+
+    .closeIcon {
+      color: var(--schemes-primary-primary, #338cff);
+    }
+  }
+
+  .labelName {
+    color: var(--schemes-background-on-background);
+    .Body-Standard-Medium();
+
+    &.labelNameWithValue {
+      color: var(--schemes-neutral-neutral-6);
+    }
+  }
+
+  .arrowIcon {
+    transition: all 0.2s;
+    margin-left: 8px;
+    font-size: 13px;
+  }
+
+  .selectedValuesBox {
+    display: flex;
+    align-items: center;
+
+    .selectedValues {
+      color: var(--schemes-background-on-background);
+      .Body-Standard-Medium();
+    }
+  }
+
+  .closeIcon {
+    margin-left: 6px;
+    margin-top: -0.5px;
+    color: #131313;
+    font-size: 16px;
+  }
+}
+
+.selectedValuesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.selectedTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: var(--schemes-neutral-neutral-2, #f3f4f4);
+}
+
+.selectedTagLabel {
+  .Body-Standard-Medium();
+  color: var(--schemes-background-on-background);
+}
+
+.selectedTagClose {
+  margin-left: 4px;
+  font-size: 12px;
+  color: var(--schemes-neutral-neutral-6);
+}
+
+.selectTriggerActive {
+  border: 1px solid var(--schemes-primary-primary, #338cff);
+  background: var(--schemes-state-layers-primary-4, rgba(4, 30, 179, 0.04));
+
+  &:hover {
+    background: var(--schemes-state-layers-primary-4, rgba(4, 30, 179, 0.04));
+  }
+
+  .labelName {
+    color: var(--schemes-primary-primary, #338cff);
+
+    &.labelNameWithValue {
+      color: var(--schemes-primary-primary, #338cff);
+    }
+  }
+
+  .arrowIcon {
+    transform: rotate(-180deg);
+    color: var(--schemes-primary-primary, #338cff);
+  }
+
+  .selectedValuesBox {
+    .selectedValues {
+      color: var(--schemes-primary-primary, #338cff);
+    }
+  }
+
+  .closeIcon {
+    color: var(--schemes-primary-primary, #338cff);
+  }
+}
+
+.drawerBody {
+  padding: 16px;
+}
+
+.searchBox {
+  margin-bottom: 12px;
+}
+
+.listBox {
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  .CommonScrollbar();
+  border-radius: var(--radius-medium, 8px);
+  border: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+  background: var(--schemes-neutral-neutral-1, #f9fbfc);
+}
+
+.listItem {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+  .Body-Standard-Regular();
+
+  &:hover {
+    background: var(--schemes-neutral-neutral-2, #f3f4f4);
+  }
+}
+
+.listItemSelected {
+  background: var(--schemes-neutral-neutral-2, #f3f4f4);
+}
+
+.listItemDisabled {
+  cursor: not-allowed;
+  color: var(--schemes-neutral-neutral-5, #b0b5ba);
+
+  &:hover {
+    background: transparent;
+  }
+}
+
+.drawerFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.selectSearchWrapperAuto {
+  width: auto;
+}

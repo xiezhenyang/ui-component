@@ -1,0 +1,13 @@
+services:
+  frontend:
+    image: advisor/investment-fe-ui:${DOCKER_IMAGE_TAG}
+    container_name: investment-fe-ui-cddev
+    ports:
+      - "33333:80"
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "-s",  "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

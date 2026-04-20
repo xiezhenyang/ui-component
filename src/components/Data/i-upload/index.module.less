@@ -1,0 +1,115 @@
+@import '@/styles/typography.less';
+
+.uploadArea {
+  .dragUploadBox {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-regular);
+    border: 1px dashed var(--schemes-outlines-outline);
+    padding: 28px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    &:hover,
+    &.dragging {
+      border: 1px dashed var(--schemes-primary-primary);
+      background: var(--schemes-neutral-neutral-1);
+    }
+
+    .dragUploadIcon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .dragUploadText {
+      text-align: center;
+      .dragUploadFirstText {
+        .Body-Small-Medium();
+        color: var(--schemes-primary-primary);
+      }
+      .dragUploadSecondText {
+        .Body-Small-Regular();
+        color: var(--schemes-background-on-background);
+      }
+    }
+
+    .dragUploadDescription {
+      .Body-Small-Regular();
+      color: var(--schemes-neutral-neutral-5);
+      margin-top: 4px;
+      text-align: center;
+    }
+  }
+}
+
+.fileListBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+
+  .fileItemBox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    min-height: 28px;
+    padding: 4px;
+    transition: all 0.2s;
+    position: relative;
+    &:hover {
+      background: var(--schemes-neutral-neutral-1);
+    }
+
+    .fileItemLoading {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.5);
+      z-index: 10;
+    }
+
+    .fileIcon {
+      font-size: 20px;
+      color: var(--schemes-neutral-neutral-5);
+    }
+
+    .fileName {
+      color: var(--schemes-primary-primary);
+      width: calc(100% - 60px);
+    }
+
+    .fileDeleteIcon {
+      margin-left: auto;
+      font-size: 20px;
+      color: var(--schemes-neutral-neutral-5);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    &:hover .fileDeleteIcon {
+      opacity: 1;
+    }
+
+    &:has(.fileDeleteIcon:hover) {
+      background: var(--schemes-state-layers-error-8);
+
+      .fileIcon {
+        color: var(--schemes-error-error);
+      }
+      .fileName {
+        color: var(--schemes-error-error);
+      }
+      .fileDeleteIcon {
+        color: var(--schemes-error-error);
+      }
+    }
+  }
+}

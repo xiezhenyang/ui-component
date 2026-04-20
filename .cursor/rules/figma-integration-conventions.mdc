@@ -1,0 +1,102 @@
+---
+description: AI 读取 Figma 时接入 investment-fe-ui 组件库的开发规范、行为说明与还原自检清单
+alwaysApply: true
+---
+
+# 文档用途说明
+
+本文档供 **AI 在读取 Figma 设计图并接入 investment-fe-ui 组件库**
+时使用，约定开发规范与行为说明。组件 Props、CSS 变量、排版、工具方法等**内容声明**见《组件库参考》(component-library.mdc)。
+
+---
+
+# 不推荐使用的导出
+
+`CustomDrawer`、`CustomInput`、`CustomTab`
+来自组件库的 Deprecated 目录，仅作兼容保留。**新页面还原 Figma 时请使用**：`IModal`/`IDrawer`、`IInput`（及 IAmountInput 等）、`ITab`。
+
+---
+
+# 还原 Figma 设计图时的注意事项
+
+1. **Less 中 CSS class 的书写**：在 `.less` 文件中，class 需按
+   **DOM 结构嵌套**书写，不要平铺写选择器。布局方式统一采用`flex`布局。
+
+   - **Less 默认嵌套写法**：在本项目中，`.less`（包含 `*.module.less`）文件**默认按 DOM 结构使用 Less 嵌套写法**，避免平铺选择器。
+     - **优先**：按组件/页面的 DOM 层级组织样式（父容器 → 子元素 → 状态/修饰）。
+     - **避免**：在同一文件里大量平铺同级 class，导致结构不清、后续维护困难。
+
+     推荐写法：
+
+     ```less
+     .container {
+       display: flex;
+
+       .header {
+         // ...
+       }
+
+       .content {
+         // ...
+         .title {
+           // ...
+         }
+       }
+
+       &.isDisabled {
+         // 状态类（修饰符）优先用 & 组织
+       }
+     }
+     ```
+
+     允许的例外（需最小化）：
+     - **全局覆写/第三方组件选择器**：如 `:global(.ant-xxx)`（在 CSS Modules 中）或必须的外部选择器
+     - **工具类/通用类**：例如全局 `common.less`、`typography.less` 等声明型文件
+     - **重复复用的原子类**：用于跨多处复用且不依赖 DOM 层级的 class
+
+2. **表格和表格容器不需要再包一层 border**：`ITable`
+   组件已自带边框/分割线等样式，还原时**不要再给表格外层包一层 border**。
+
+3. **表格排序**：表头排序请使用 **`ISort`** 组件（如列标题旁点击切换升序/降序）。
+
+4. **表格内操作列（Action）**：
+   - 按钮：使用 **`IButton`** 搭配 **`IIcon`**（如 `icon="edit"`、`icon="delete"`）；
+   - 下拉操作：使用 **`IDropdown`**，配合 `menu` 配置项。
+
+5. **还原 Figma 中的文字/排版样式时，请用 typography 混入**：
+   - 与文字相关的样式（font-family、font-size、font-weight、line-height 等）应使用**组件库提供的 typography 混入**（在业务项目中
+     `@import 'investment-fe-ui/styles/typography';` 后使用），不要手写一长串相同含义的 CSS。
+   - 在业务/页面的 less 文件**顶部**引入：`@import 'investment-fe-ui/styles/typography';`（或项目内 typography 的实际路径）。
+   - Figma 导出的 UI 注释里会标明对应哪一段排版规范（例如
+     `/* Body/Standard/Regular */`），对应到 typography.less 中的混入名（如 `.Body-Standard-Regular()`）。
+   - **示例**：若 Figma 中有如下注释和样式：
+     - 注释：`/* Body/Standard/Regular */`
+     - 样式：`font-family: Poppins; font-size: 14px; font-weight: 400; line-height: 20px;` 以及
+       `color: var(--schemes-background-on-background, #131313);`
+   - 还原时应写为：**混入负责字号字重行高**，颜色等单独写：
+     ```less
+     .yourClass {
+       .Body-Standard-Regular(); /* 来自 typography.less，对应 Body/Standard/Regular */
+       color: var(--schemes-background-on-background);
+     }
+     ```
+   - 表头等已有示例可参考：`i-table/index.module.less` 中表头使用 `.Body-Standard-Medium();`
+     再叠加 padding、background、border 等。
+
+6. **复杂页面请拆分组件，尽量每个组件代码控制在 400 行以内**。
+7. **间距和border-radius等还原问题**：使用component-library文档的CSS 变量与公共 Class（common.less），只要有一样像素的css属性，统一使用这里的公共变量，没有声明的才直接写 某某px这种。
+
+---
+
+# 还原 Figma 自检清单（其他项目无源码时）
+
+- **组件**：优先用《组件库参考》中“一、React 组件”的组件与 Props，不造轮子；表格用 ITable，排序用 ISort，操作列用 IButton+IIcon、IDropdown。
+- **样式**：Less 按 DOM 嵌套写；颜色/边框/背景一律用《组件库参考》“三、主题系统”中的 `--schemes-*`
+  变量；文字样式用“四、字体排版”中的混入（先 `@import 'investment-fe-ui/styles/typography';`，再在 class 内调用如
+  `.Body-Standard-Regular();`）。
+- **主题**：入口引入 `investment-fe-ui/themes`，根节点加 `advisor light-theme` 或 `nise dark-theme` 等类名。
+- **工具**：金额/日期/脱敏/URL/文件/剪贴板等用《组件库参考》“六、工具函数”中的函数与签名。
+- **图标**：使用 IIcon，name 从《组件库参考》“五、SVG 图标”列表中选；需要类型提示时用 `IconName`。
+- **表格容器**：不额外包裹 border；表头/单元格若需排版，用 typography 混入 + 主题变量。
+- **若出现组件库内没有的样式节点**：自己实现相关代码即可。
+- **若设计图包含左侧菜单栏和右侧顶部导航栏**：不需要还原，结构化的UI我们自己已经实现了

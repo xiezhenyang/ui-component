@@ -1,0 +1,67 @@
+:root {
+  // Padding
+  --padding-xsmall: 4px; // 0.25rem
+  --padding-small: 8px; // 0.5rem
+  --padding-regular: 16px; // 1rem
+  --padding-large: 24px; // 1.5rem
+  --padding-xlarge: 32px; // 2rem
+
+  // Radius
+  --radius-small: 4px; // 0.25rem
+  --radius-medium: 8px; // 0.5rem
+  --radius-regular: 10px; // 0.625rem
+  --radius-large: 12px; // 0.75rem
+  --radius-xl: 16px; // 1rem
+  --radius-2xl: 20px; // 1.25rem
+  --radius-3xl: 24px; // 1.5rem
+  --border-radius-base: var(--radius-small); // 使用 CSS 变量
+
+  // Spacing
+  --spacing-xsmall: 4px; // 0.25rem
+  --spacing-regular: 8px; // 0.5rem
+  --spacing-large: 12px; // 0.75rem
+  --spacing-xl: 16px; // 1rem
+  --spacing-2xl: 20px; // 1.25rem
+  --spacing-3xl: 24px; // 1.5rem
+  --spacing-4xl: 32px; // 2rem
+  --spacing-5xl: 40px; // 2.5rem
+}
+
+// 滚动条样式 Mixin（可复用）
+.CommonScrollbar {
+  // Webkit 内核浏览器（Chrome, Safari, Edge）
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--schemes-neutral-neutral-3, #d4dade);
+    border-radius: 8px;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: var(--schemes-neutral-neutral-4, #8b98a0);
+    }
+  }
+
+  // Firefox 滚动条样式
+  scrollbar-width: thin;
+  scrollbar-color: var(--schemes-neutral-neutral-3, #d4dade) transparent;
+}
+
+// 全局滚动条样式 - 应用到所有可滚动元素
+* {
+  .CommonScrollbar();
+}
+
+// 超出显示省略号
+.TextOverflow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

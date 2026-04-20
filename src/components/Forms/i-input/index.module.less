@@ -1,0 +1,82 @@
+@import '@/styles/typography.less';
+
+// affix-wrapper 容器（带 suffix/prefix 时）
+:global(.ant-input-number-affix-wrapper:focus),
+:global(.ant-input-number-affix-wrapper:focus-within),
+:global(.ant-input-affix-wrapper:focus),
+:global(.ant-input-affix-wrapper:focus-within) {
+  border: 1px solid var(--schemes-primary-primary) !important;
+  box-shadow: inset 0 0 0 1px var(--schemes-primary-primary) !important;
+}
+
+:global(
+  .ant-input-number-affix-wrapper:hover:not(
+      .ant-input-number-affix-wrapper:focus
+    ):not(.ant-input-number-affix-wrapper-disabled):not(
+      .ant-input-number-affix-wrapper:focus-within
+    )
+) {
+  border: 1px solid var(--schemes-neutral-neutral-5);
+  box-shadow: inset 0 0 0 1px var(--schemes-neutral-neutral-5);
+}
+
+.IInput {
+  border-radius: var(--radius-regular, 10px);
+  border: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+  transition:
+    border-color 0.1s ease-in-out,
+    border-width 0.1s ease-in-out;
+
+  // 禁用状态样式
+  &:global(.ant-input-disabled),
+  &:global(.ant-input-affix-wrapper-disabled) {
+    border: 1px solid var(--schemes-outlines-outline-variant, #d4dade) !important;
+    background: var(--schemes-neutral-neutral-1, #f9fbfc) !important;
+    cursor: not-allowed;
+    color: var(--schemes-neutral-neutral-5, #8e9394) !important;
+
+    .Body-Standard-Regular();
+  }
+
+  &:global(.ant-input-outlined:focus) {
+    border: 1px solid var(--schemes-primary-primary);
+    box-shadow: inset 0 0 0 1px var(--schemes-primary-primary);
+  }
+
+  &:global(
+    .ant-input-outlined:hover:not(.ant-input-outlined:focus):not(
+        .ant-input-disabled
+      )
+  ) {
+    border: 1px solid var(--schemes-neutral-neutral-5);
+    box-shadow: inset 0 0 0 1px var(--schemes-neutral-neutral-5);
+  }
+}
+
+.textareaStyle {
+  padding: 12px;
+}
+
+.sizeRegular:not(:global(textarea)) {
+  height: 44px !important;
+
+  :global(.ant-select-selector) {
+    height: 44px !important;
+  }
+}
+
+.sizeLarge:not(:global(textarea)) {
+  height: 56px !important;
+
+  :global(.ant-select-selector) {
+    height: 56px !important;
+  }
+}
+
+.labelContent {
+  display: flex;
+}
+
+.subTitle {
+  .Body-XS-Regular();
+}

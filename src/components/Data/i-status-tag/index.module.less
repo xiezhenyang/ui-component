@@ -1,0 +1,54 @@
+@import '@/styles/typography.less';
+
+.statusTag {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius-medium, 8px);
+}
+
+.small {
+  padding: 2px 6px;
+  .Body-Small-Regular();
+}
+
+.medium {
+  padding: 0 6px;
+  .Body-Standard-Regular();
+}
+
+.large {
+  padding: 4px 8px;
+  border-radius: var(--radius-regular, 10px);
+  .Body-Standard-Regular();
+}
+
+.success1 {
+  background: var(--schemes-success-success-1);
+  color: var(--schemes-success-success-9);
+}
+
+.error1 {
+  background: var(--schemes-error-error-1);
+  color: var(--schemes-error-error-8);
+}
+
+.neutral2 {
+  background: var(--schemes-neutral-neutral-2);
+  color: var(--schemes-background-on-background);
+}
+
+.warning1 {
+  background: var(--schemes-warning-warning-1, #ffeacb);
+  color: var(--schemes-warning-warning-8, #5a3600);
+}
+
+.warning5 {
+  background: var(--schemes-warning-warning-5, #ffc060);
+  color: var(--schemes-warning-warning-8, #5a3600);
+}
+
+.blue1 {
+  background: var(--schemes-blue-blue-1, #cadfff);
+  color: var(--schemes-blue-blue-8, #042c68);
+}

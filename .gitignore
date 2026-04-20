@@ -1,0 +1,14 @@
+# 依赖目录 - 绝对不要提交
+node_modules/
+
+# 构建产物 - 不要提交
+dist/
+build/
+dist-doc/
+
+# 包管理器缓存
+.npm/
+.yarn/
+.pnpm-store/
+
+# test

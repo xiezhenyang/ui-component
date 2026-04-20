@@ -1,0 +1,67 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  .headerBox {
+    width: 100%;
+    height: 60px;
+    box-shadow:
+      0 1px 2px 0 rgba(0, 0, 0, 0.03),
+      0 1px 6px -1px rgba(0, 0, 0, 0.02),
+      0 2px 4px 0 rgba(0, 0, 0, 0.02);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+
+    .icon {
+      font-size: 26px;
+      margin-right: 12px;
+    }
+
+    .title {
+      font-size: 18px;
+      color: rgba(0, 0, 0, 0.88);
+      font-weight: bold;
+      margin-bottom: 2px;
+
+      .version {
+        font-size: 12px;
+        font-weight: normal;
+        opacity: 0.8;
+      }
+    }
+  }
+
+  .tabsBox {
+    margin-left: auto;
+
+    .tabs {
+      :global {
+        .ant-tabs-nav {
+          margin: 0;
+          &::before {
+            border-bottom: none;
+          }
+        }
+      }
+    }
+  }
+
+  .mainBox {
+    flex: 1;
+    overflow: hidden;
+  }
+}

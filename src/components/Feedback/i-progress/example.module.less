@@ -1,0 +1,34 @@
+@import 'investment-fe-ui/styles/typography';
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .rowTop {
+      align-items: flex-start;
+    }
+
+    .hint {
+      .Body-Standard-Regular();
+      color: var(--schemes-neutral-neutral-4);
+    }
+
+    .controlledLineWrap {
+      width: 360px;
+    }
+  }
+}

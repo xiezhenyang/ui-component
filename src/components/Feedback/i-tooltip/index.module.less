@@ -1,0 +1,79 @@
+@import '@/styles/typography.less';
+
+.tooltipOverlay {
+  max-width: 320px;
+  :global {
+    .ant-tooltip-inner {
+      padding: var(--spacing-regular, 8px) var(--spacing-large, 12px);
+      border-radius: var(--radius-large, 12px);
+      background: var(--schemes-neutral-neutral-6);
+      box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.08);
+      color: var(--schemes-background-background);
+
+      .Body-Small-Regular();
+    }
+
+    // Common Arrow Reset
+    .ant-tooltip-arrow {
+      display: none;
+    }
+  }
+
+  // Warning Theme (Yellow/Beige)
+  &.warning {
+    :global {
+      .ant-tooltip-inner {
+        height: 32px;
+        padding: var(--spacing-regular, 8px) var(--spacing-large, 12px);
+        border-radius: var(--radius-large, 12px);
+        border: 1px solid
+          var(--schemes-state-layers-warning-16, rgba(253, 152, 1, 0.16));
+        background: var(--schemes-warning-warning-1, #ffeacb);
+        box-shadow: 0 8px 16px 0
+          var(--schemes-state-layers-warning-8, rgba(253, 152, 1, 0.08));
+
+        color: var(--schemes-warning-warning-8, #5a3600);
+      }
+    }
+  }
+
+  // Error Theme (Red)
+  &.error {
+    :global {
+      .ant-tooltip-inner {
+        display: flex;
+        padding: var(--spacing-xsmall, 4px) 6px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        align-self: stretch;
+        border-radius: var(--radius-medium, 8px);
+        border: 0.5px solid
+          var(--schemes-state-layers-error-16, rgba(248, 47, 2, 0.16));
+        background: var(--schemes-error-error-1, #ffd4cb);
+        color: var(--schemes-error-error, #f82f02);
+        min-height: 24px;
+      }
+    }
+  }
+}
+
+// Ellipsis wrapper for overflow detection
+.ellipsisWrapper {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+// Multi-line ellipsis wrapper
+.ellipsisMultiLine {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  word-break: break-word !important;
+  white-space: normal !important;
+  box-sizing: border-box !important;
+}

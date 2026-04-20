@@ -1,0 +1,59 @@
+@import '@/styles/typography.less';
+
+.IAmountInput {
+  border-radius: var(--radius-regular, 10px);
+  border: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+  transition:
+    border-color 0.1s ease-in-out,
+    border-width 0.1s ease-in-out;
+
+  // 禁用状态样式
+  &:global(.ant-input-number-disabled) {
+    border: 1px solid var(--schemes-outlines-outline-variant, #d4dade) !important;
+    background: var(--schemes-neutral-neutral-1, #f9fbfc) !important;
+    cursor: not-allowed;
+    color: var(--schemes-neutral-neutral-5, #8e9394) !important;
+    .Body-Standard-Regular();
+  }
+
+  &:global(.ant-input-number-focused) {
+    border: 1px solid var(--schemes-primary-primary);
+    box-shadow: inset 0 0 0 1px var(--schemes-primary-primary);
+  }
+
+  &:global(
+    .ant-input-number:hover:not(.ant-input-number-focused):not(
+        .ant-input-number-disabled
+      )
+  ) {
+    border: 1px solid var(--schemes-neutral-neutral-5);
+    box-shadow: inset 0 0 0 1px var(--schemes-neutral-neutral-5);
+  }
+
+  // 移除默认的上下箭头
+  :global(.ant-input-number-handler-wrap) {
+    display: none;
+  }
+
+  // 输入框内部样式
+  :global(.ant-input-number-input) {
+    height: 100%;
+    padding: 0 12px;
+  }
+}
+
+.sizeRegular {
+  height: 44px !important;
+
+  :global(.ant-input-number-input) {
+    height: 44px !important;
+  }
+}
+
+.sizeLarge {
+  height: 56px !important;
+
+  :global(.ant-input-number-input) {
+    height: 56px !important;
+  }
+}

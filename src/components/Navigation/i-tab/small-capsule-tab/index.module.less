@@ -1,0 +1,62 @@
+@import '@/styles/typography';
+
+.baseTabsBox {
+  border-radius: var(--radius-3xl, 24px);
+  border: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+
+  .baseTabsItem {
+    display: flex;
+    height: 100%;
+    padding: 7px 12px; // 减少 padding
+    justify-content: center;
+    align-items: center;
+    color: var(--schemes-background-on-background);
+    .Body-Standard-Regular();
+    transition: all 0.3s;
+
+    span {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      &::after {
+        content: attr(data-label);
+        display: block;
+        height: 0;
+        visibility: hidden;
+        overflow: hidden;
+        user-select: none;
+        pointer-events: none;
+        font-weight: @font-weight-bold;
+      }
+    }
+
+    &:not(.disabled):not(.active):hover {
+      color: var(--schemes-primary-primary);
+    }
+
+    &.disabled {
+      color: var(--schemes-neutral-neutral-4);
+      cursor: not-allowed;
+    }
+  }
+
+  .sliderIndicator {
+    border-right: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+    border-left: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+    box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1); // 减小阴影
+    border-radius: var(--radius-3xl, 24px);
+    transition:
+      left 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+  }
+}

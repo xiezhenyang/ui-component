@@ -1,0 +1,154 @@
+@import '@/styles/typography.less';
+@import '@/styles/common.less';
+
+.IRoundSelectBox {
+  height: 34px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    border: 1px solid var(--schemes-primary-primary, #338cff);
+    background: var(--schemes-state-layers-primary-8, rgba(4, 30, 179, 0.08));
+
+    .labelName {
+      color: var(--schemes-primary-primary, #338cff);
+
+      &.labelNameWithValue {
+        color: var(--schemes-primary-primary, #338cff);
+      }
+    }
+
+    .arrowIcon {
+      color: var(--schemes-primary-primary, #338cff);
+    }
+
+    .selectedValuesBox {
+      .selectedValues {
+        color: var(--schemes-primary-primary, #338cff);
+      }
+    }
+
+    .closeIcon {
+      color: var(--schemes-primary-primary, #338cff);
+    }
+  }
+
+  .labelName {
+    color: var(--schemes-background-on-background);
+    .Body-Standard-Medium();
+
+    &.labelNameWithValue {
+      color: var(--schemes-neutral-neutral-6);
+    }
+  }
+
+  .arrowIcon {
+    transition: all 0.2s;
+    margin-left: 8px;
+    font-size: 13px;
+  }
+
+  .selectedValuesBox {
+    display: flex;
+    align-items: center;
+
+    .selectedValues {
+      color: var(--schemes-background-on-background);
+      .Body-Standard-Medium();
+    }
+  }
+
+  .closeIcon {
+    margin-left: 6px;
+    margin-top: -0.5px;
+    color: #131313;
+    font-size: 16px;
+  }
+}
+
+.IRoundSelectBoxActive {
+  border: 1px solid var(--schemes-primary-primary, #338cff);
+  background: var(--schemes-state-layers-primary-4, rgba(4, 30, 179, 0.04));
+
+  &:hover {
+    background: var(--schemes-state-layers-primary-4, rgba(4, 30, 179, 0.04));
+  }
+  .labelName {
+    color: var(--schemes-primary-primary, #338cff);
+
+    &.labelNameWithValue {
+      color: var(--schemes-primary-primary, #338cff);
+    }
+  }
+
+  .arrowIcon {
+    transform: rotate(-180deg);
+    color: var(--schemes-primary-primary, #338cff);
+  }
+
+  .selectedValuesBox {
+    .selectedValues {
+      color: var(--schemes-primary-primary, #338cff);
+    }
+  }
+  .closeIcon {
+    color: var(--schemes-primary-primary, #338cff);
+  }
+}
+
+.customerPopover {
+  :global {
+    .ant-popover-inner {
+      padding: 0;
+      border-radius: 10px;
+      border: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+      background: var(--schemes-neutral-neutral-1, #f9fbfc);
+      box-shadow: 0 10px 24px 0 rgba(0, 0, 0, 0.08);
+      min-width: 240px;
+      overflow: hidden;
+    }
+
+    .ant-popover-inner-content {
+      padding: 0;
+      color: var(--schemes-background-on-background, #131313);
+    }
+  }
+  .popoverPlaceholder {
+    height: 2px;
+  }
+  .popoverContent {
+    overflow-y: auto;
+    max-height: 292px;
+    .CommonScrollbar();
+  }
+}
+
+.popoverItem {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  color: var(--schemes-background-on-background, #131313);
+  cursor: pointer;
+  user-select: none;
+  padding: 0 12px;
+  transition: background 0.2s;
+
+  .Body-Standard-Regular();
+
+  .popoverItemTextSelected {
+    color: var(--schemes-background-on-background, #131313);
+    // .Body-Standard-Medium();
+  }
+
+  &:hover {
+    background: var(--schemes-neutral-neutral-2, #f3f4f4);
+  }
+}

@@ -1,0 +1,240 @@
+@import '@/styles/typography.less';
+
+.Border {
+  &:hover:not(:global(.ant-picker-focused)) {
+    border: 1px solid var(--schemes-neutral-neutral-5);
+    box-shadow: inset 0 0 0 1px var(--schemes-neutral-neutral-5);
+  }
+  &:global(.ant-picker-focused) {
+    border: 1px solid var(--schemes-primary-primary);
+    box-shadow: inset 0 0 0 1px var(--schemes-primary-primary);
+  }
+}
+
+.ITimePicker,
+.ITimeRangePicker {
+  height: 44px;
+  width: 100%;
+  border-radius: var(--radius-regular, 10px);
+  border: 1px solid var(--schemes-outlines-outline-variant, #d4dade);
+  padding: 14px 12px;
+  background: transparent !important;
+  .Border();
+
+  .Border();
+}
+
+// ITimePickerPopup
+.ITimePickerPopup {
+  // Panel Container
+  :global {
+    .ant-picker-panel-container {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border-radius: var(--radius-regular, 10px);
+      background: var(--schemes-background-background, #fff);
+      box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    // Time Panel
+    .ant-picker-time-panel {
+      // 伪元素
+      &::before {
+        content: var(--time-picker-current-value, '');
+        width: 100%;
+
+        color: var(--schemes-background-on-background, #131313);
+
+        .Body-Standard-Medium();
+
+        display: flex;
+        height: 40px;
+        padding: 0 var(--radius-xl, 16px);
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        align-self: stretch;
+
+        border-bottom: 0.5px solid
+          var(--schemes-outlines-outline-variant, #d4dade);
+      }
+      // Column
+      .ant-picker-time-panel-column {
+        width: 60px;
+        border-right: none !important;
+        border-inline-start: none;
+
+        &:last-child {
+          border-right: none;
+        }
+
+        // Hide scrollbar but keep functionality
+        &::-webkit-scrollbar {
+          width: 0;
+          height: 0;
+        }
+
+        > li.ant-picker-time-panel-cell {
+          padding: 0;
+          margin: 0;
+          margin-inline: 0;
+          height: 28px;
+          .ant-picker-time-panel-cell-inner {
+            display: flex;
+            width: 60px;
+            height: 28px;
+            padding: 0 var(--radius-xl, 16px);
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            align-self: stretch;
+            border-radius: 0;
+          }
+
+          &:hover {
+            background: transparent;
+            .ant-picker-time-panel-cell-inner {
+              background: var(--schemes-primary-primary-2, #f3f5f8);
+            }
+          }
+        }
+
+        // Selected State
+        > li.ant-picker-time-panel-cell-selected {
+          .ant-picker-time-panel-cell-inner {
+            background: var(--schemes-primary-primary-1, #e9f0ff);
+            color: var(--schemes-background-on-background, #131313);
+
+            .Body-Standard-Regular();
+          }
+        }
+      }
+    }
+
+    // Header (Current Time Display if present)
+    .ant-picker-header {
+      border-bottom: 1px solid var(--schemes-outlines-outline-variant, #edeff2);
+      padding: 0 10px;
+      .ant-picker-header-view {
+        line-height: 40px;
+        button {
+          color: var(--schemes-neutral-neutral-8, #131313);
+          font-weight: 600;
+          &:hover {
+            color: var(--schemes-primary-primary, #041eb3);
+          }
+        }
+      }
+    }
+
+    // Footer
+    .ant-picker-footer {
+      border-top: none;
+      padding: 0;
+      .ant-picker-ranges {
+        padding: 8px 12px;
+        li {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        // Now Button
+        .ant-picker-now {
+          a {
+            color: var(--schemes-primary-primary, #041eb3);
+            .Body-Standard-Medium();
+            &:hover {
+              color: var(--schemes-primary-primary, #031685);
+            }
+          }
+        }
+
+        // OK Button
+        .ant-picker-ok {
+          button {
+            background: transparent;
+            color: var(--schemes-primary-primary, #041eb3);
+            box-shadow: none;
+            border: none;
+            padding: 0;
+            height: auto;
+            .Body-Standard-Medium();
+
+            &:hover {
+              color: var(--schemes-primary-primary, #031685);
+              background: transparent;
+            }
+
+            &:disabled {
+              color: var(--schemes-neutral-neutral-4, #b4b9bf);
+              background: transparent;
+            }
+
+            div {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+:global {
+  // Footer
+  .ant-picker-footer {
+    border-top: none;
+    padding: 0;
+    .ant-picker-ranges {
+      padding: 8px 12px;
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      // Now Button
+      .ant-picker-now {
+        a {
+          color: var(--schemes-primary-primary, #041eb3);
+          .Body-Standard-Medium();
+          &:hover {
+            color: var(--schemes-primary-primary, #031685);
+          }
+        }
+      }
+
+      // OK Button
+      .ant-picker-ok {
+        button {
+          background: transparent;
+          color: var(--schemes-primary-primary, #041eb3);
+          box-shadow: none;
+          border: none;
+          padding: 0;
+          height: auto;
+          .Body-Standard-Medium();
+
+          &:hover {
+            color: var(--schemes-primary-primary, #031685);
+            background: transparent;
+          }
+
+          &:disabled {
+            color: var(--schemes-neutral-neutral-4, #b4b9bf);
+            background: transparent;
+          }
+
+          div {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+.icon {
+  color: var(--schemes-neutral-neutral-5);
+  font-size: 16px;
+}

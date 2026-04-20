@@ -1,0 +1,536 @@
+@import '@/styles/typography.less';
+
+// 基础按钮样式
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 0; // 重置原生样式
+  background: none; // 重置原生样式
+  padding: 0; // 重置原生样式
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  box-shadow: none;
+  position: relative;
+
+  &:focus-visible {
+    outline: 2px solid var(--schemes-primary-primary);
+    outline-offset: 2px;
+  }
+
+  &.button-fixedWidth {
+    flex-shrink: 0;
+    width: 140px;
+  }
+
+  &.button-block {
+    width: 100%;
+    display: flex;
+  }
+
+  .icon {
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: inherit; // 继承父级字体大小
+
+    path {
+      transition: fill 0.2s ease;
+    }
+  }
+
+  &-loading {
+    cursor: default;
+    opacity: 0.65;
+  }
+
+  // 加载中图标旋转
+  .iconLoading {
+    transform: rotate(45deg);
+    animation-name: antRotate;
+    animation-duration: 1.2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+  }
+
+  .text {
+    display: inline-block;
+  }
+
+  // 仅图标按钮
+  &.button-iconOnly {
+    padding: 0;
+    width: auto;
+    min-width: auto;
+
+    .icon {
+      margin: 0;
+    }
+  }
+
+  // 禁用状态通用样式
+  &:disabled,
+  &.button-disabled {
+    cursor: not-allowed;
+  }
+
+  // 点击波纹效果 - 仿 Ant Design 5 使用 transition 而不是 keyframes
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: 0 0 0 0 var(--wave-color);
+    opacity: 0;
+    transition: none;
+  }
+
+  // 活跃状态 - 开始显示波纹
+  &.button-wave-active::after {
+    opacity: 0.2;
+    box-shadow: 0 0 0 0 var(--wave-color);
+    transition: none;
+  }
+
+  // 消失动画 - 扩展并淡出
+  &.button-wave-out::after {
+    box-shadow: 0 0 0 6px var(--wave-color);
+    opacity: 0;
+    transition:
+      box-shadow 0.4s cubic-bezier(0.08, 0.82, 0.17, 1),
+      opacity 2s cubic-bezier(0.08, 0.82, 0.17, 1);
+  }
+
+  // 默认波纹颜色
+  --wave-color: var(--schemes-primary-primary);
+
+  span {
+    padding: 0 2px;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes antRotate {
+  to {
+    transform: rotate(405deg);
+  }
+}
+
+// ==================== 尺寸样式 ====================
+
+// Small
+.button-small {
+  display: inline-flex;
+  height: 36px;
+  padding: 8px 8px;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--radius-XL, 16px);
+
+  .Body-Standard-Medium();
+
+  .icon {
+    font-size: 16px; // 图标稍大一点
+  }
+
+  &.button-iconOnly {
+    width: 34px;
+    padding: 0; // iconOnly 不需要 padding
+  }
+}
+
+// Medium
+.button-medium {
+  display: inline-flex;
+  height: 44px;
+  padding: 12px 16px;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--radius-2xl, 20px);
+
+  .Body-Standard-Medium();
+
+  .icon {
+    font-size: 20px;
+  }
+
+  &.button-iconOnly {
+    width: 44px;
+    padding: 0;
+  }
+}
+
+// Large
+.button-large {
+  display: inline-flex;
+  height: 56px;
+  padding: 16px 20px;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--radius-3xl, 24px);
+
+  .Body-Large-Medium();
+
+  .icon {
+    font-size: 24px;
+  }
+
+  &.button-iconOnly {
+    width: 60px;
+    height: 60px;
+    padding: 0;
+  }
+}
+
+// ==================== 变体样式 ====================
+
+// SOLID - 实心按钮
+.button-solid {
+  --wave-color: var(--schemes-primary-primary);
+  background: var(--schemes-primary-primary);
+  color: var(--schemes-primary-on-primary);
+
+  .icon {
+    color: var(--schemes-background-background);
+  }
+
+  &:hover:not(:disabled) {
+    background:
+      linear-gradient(
+        0deg,
+        var(--schemes-state-layers-white-8, rgba(255, 255, 255, 0.08)) 0%,
+        var(--schemes-state-layers-white-8, rgba(255, 255, 255, 0.08)) 100%
+      ),
+      var(--schemes-primary-primary);
+  }
+
+  &:active:not(:disabled) {
+    background:
+      linear-gradient(
+        0deg,
+        var(--schemes-state-layers-white-16, rgba(255, 255, 255, 0.16)) 0%,
+        var(--schemes-state-layers-white-16, rgba(255, 255, 255, 0.16)) 100%
+      ),
+      var(--schemes-primary-primary);
+  }
+
+  &:disabled:not(.button-loading) {
+    background: var(--schemes-neutral-neutral-4);
+    color: var(--schemes-background-background);
+
+    .icon {
+      color: var(--schemes-background-background);
+    }
+  }
+}
+
+// OUTLINE - 轮廓按钮
+.button-outline {
+  --wave-color: var(--schemes-primary-primary);
+  background: transparent;
+  border: 1px solid var(--schemes-outlines-outline-variant);
+  color: var(--schemes-background-on-background);
+
+  .icon {
+    color: var(--schemes-background-on-background);
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--schemes-primary-primary);
+    border-color: var(--schemes-primary-primary);
+    background: var(--schemes-state-layers-primary-8);
+
+    .icon {
+      color: var(--schemes-primary-primary);
+    }
+  }
+
+  &:active:not(:disabled) {
+    background: var(--schemes-state-layers-primary-4);
+    border-color: var(--schemes-primary-primary);
+    color: var(--schemes-primary-primary);
+  }
+
+  &:disabled:not(.button-loading) {
+    color: var(--schemes-background-on-background);
+    border-color: var(--schemes-outlines-outline);
+    opacity: 0.38;
+    background: transparent;
+  }
+}
+
+// TEXT-SECONDARY - 文本次要按钮
+.button-text-secondary {
+  background: transparent;
+  color: var(--schemes-background-on-background);
+
+  &:hover:not(:disabled) {
+    background: var(--schemes-neutral-neutral-2);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--schemes-neutral-neutral-1);
+  }
+
+  .icon {
+    color: var(--schemes-background-on-background);
+  }
+
+  &.button-iconOnly {
+    &:hover:not(:disabled) {
+      .icon {
+        color: var(--schemes-primary-primary);
+      }
+      background: var(--schemes-state-layers-primary-8, rgba(4, 30, 179, 0.08));
+    }
+
+    &:active:not(:disabled) {
+      .icon {
+        color: var(--schemes-primary-primary);
+      }
+      background: var(--schemes-state-layers-primary-4, rgba(4, 30, 179, 0.04));
+    }
+  }
+
+  &:disabled {
+    opacity: 0.38;
+  }
+}
+
+// UNDERLINE - 下划线按钮
+.button-underline {
+  background: transparent;
+  color: var(--schemes-background-on-background);
+  text-decoration: underline;
+
+  .icon {
+    color: var(--schemes-background-on-background);
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--schemes-neutral-neutral-2);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--schemes-neutral-neutral-1);
+  }
+
+  &:disabled {
+    opacity: 0.38;
+  }
+}
+
+// TEXT-PRIMARY - 文本主要按钮
+.button-text-primary {
+  background: transparent;
+  color: var(--schemes-primary-primary);
+
+  .icon {
+    color: var(--schemes-primary-primary);
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--schemes-state-layers-primary-8);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--schemes-state-layers-primary-4);
+  }
+
+  &:disabled {
+    color: var(--schemes-background-on-background);
+    opacity: 0.38;
+    .icon {
+      color: var(--schemes-background-on-background);
+    }
+  }
+}
+
+// UNDERLINE-COMPACT - 紧凑下划线按钮
+.button-underline-compact {
+  background: transparent;
+  color: var(--schemes-background-on-background);
+  text-decoration: underline;
+  padding: 0; // 紧凑模式默认无 padding
+  min-width: auto;
+  height: auto;
+
+  // 尺寸调整
+  &.button-small {
+    font-size: 12px;
+    line-height: 16px;
+    .icon {
+      font-size: 12px;
+    }
+  }
+  &.button-medium {
+    font-size: 14px;
+    line-height: 20px;
+    .icon {
+      font-size: 14px;
+    }
+  }
+  &.button-large {
+    font-size: 16px;
+    line-height: 22px;
+    .icon {
+      font-size: 16px;
+    }
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--schemes-primary-primary);
+    text-decoration-color: var(--schemes-primary-primary);
+  }
+
+  &:active:not(:disabled) {
+    color: var(--schemes-primary-primary-9);
+  }
+
+  &:disabled:not(.button-loading) {
+    color: var(--schemes-neutral-neutral-4);
+    text-decoration-color: var(--schemes-neutral-neutral-4);
+    .icon {
+      color: var(--schemes-neutral-neutral-4);
+    }
+  }
+
+  // 颜色变体: Primary
+  &-primary {
+    color: var(--schemes-primary-primary);
+    text-decoration-color: var(--schemes-primary-primary);
+    .icon {
+      color: var(--schemes-primary-primary);
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--schemes-state-layers-white-24);
+    }
+  }
+
+  // 颜色变体: Secondary
+  &-secondary {
+    color: var(--schemes-background-on-background);
+    text-decoration-color: var(--schemes-background-on-background);
+    .icon {
+      color: var(--schemes-background-on-background);
+    }
+
+    // reset wave color for secondary
+    --wave-color: var(--schemes-neutral-neutral-4);
+
+    &:hover:not(:disabled) {
+      color: var(--schemes-primary-primary);
+      text-decoration-color: var(--schemes-primary-primary);
+      .icon {
+        color: var(--schemes-primary-primary);
+      }
+    }
+  }
+
+  // 颜色变体: Error
+  &-error {
+    --wave-color: var(--schemes-error-error);
+    color: var(--schemes-error-error);
+    text-decoration-color: var(--schemes-error-error);
+    .icon {
+      color: var(--schemes-error-error);
+    }
+
+    &:hover:not(:disabled) {
+      color: var(--schemes-error-error);
+      text-decoration-color: var(--schemes-error-error);
+      .icon {
+        color: var(--schemes-error-error);
+      }
+      opacity: 0.9;
+    }
+  }
+}
+
+// OUTLINE-ERROR - 错误轮廓按钮
+.button-outline-error {
+  --wave-color: var(--schemes-error-error);
+  background: transparent;
+  color: var(--schemes-error-error);
+  border: 1px solid var(--schemes-error-error);
+
+  .icon {
+    color: var(--schemes-error-error);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--schemes-error-error);
+    background: var(--schemes-state-layers-error-8);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--schemes-state-layers-error-16);
+  }
+
+  &:disabled:not(.button-loading) {
+    color: var(--schemes-error-error);
+    border-color: var(--schemes-error-error);
+    opacity: 0.38;
+  }
+}
+
+// WARNING - 警告按钮
+.button-warning {
+  --wave-color: var(--schemes-warning-warning);
+  background: var(--schemes-warning-warning);
+  color: var(--schemes-background-on-background);
+
+  .icon {
+    color: var(--schemes-background-on-background);
+  }
+
+  &:hover:not(:disabled) {
+    background:
+      linear-gradient(
+        0deg,
+        var(--schemes-state-layers-white-8, rgba(255, 255, 255, 0.08)) 0%,
+        var(--schemes-state-layers-white-8, rgba(255, 255, 255, 0.08)) 100%
+      ),
+      var(--schemes-warning-warning);
+  }
+
+  &:active:not(:disabled) {
+    background:
+      linear-gradient(
+        0deg,
+        var(--schemes-state-layers-white-16, rgba(255, 255, 255, 0.16)) 0%,
+        var(--schemes-state-layers-white-16, rgba(255, 255, 255, 0.16)) 100%
+      ),
+      var(--schemes-warning-warning);
+  }
+
+  &:disabled:not(.button-loading) {
+    background: var(--schemes-neutral-neutral-4);
+    color: var(--schemes-background-background);
+    .icon {
+      color: var(--schemes-background-background);
+    }
+  }
+}

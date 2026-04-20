@@ -1,0 +1,157 @@
+@import '@/styles/common.less';
+@import '@/styles/typography.less';
+
+// Success 样式
+.i-snackbar-success {
+  .ant-message-notice-content {
+    border-radius: var(--radius-large, 12px) !important;
+    background: var(--schemes-neutral-neutral-1, #f9fbfc) !important;
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.08) !important;
+    padding: 16px !important;
+    min-width: 240px !important;
+    max-width: 720px !important;
+
+    .ant-message-custom-content {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 8px;
+
+      .i-snackbar-icon-container {
+        display: flex;
+        align-items: flex-start;
+        align-self: stretch;
+      }
+
+      > span:last-child {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        .Body-Standard-Medium();
+        color: var(--schemes-background-on-background, #131313);
+        text-align: left;
+      }
+    }
+  }
+}
+
+// Warning 样式
+.i-snackbar-warning {
+  .ant-message-notice-content {
+    border-radius: var(--radius-large, 12px) !important;
+    background: var(--schemes-warning-on-warning, #fff5e6) !important;
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.08) !important;
+    padding: 16px !important;
+    min-width: 240px !important;
+    max-width: 720px !important;
+
+    .ant-message-custom-content {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 8px;
+
+      .i-snackbar-icon-container {
+        display: flex;
+        align-items: flex-start;
+        align-self: stretch;
+      }
+
+      > span:last-child {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        .Body-Standard-Medium();
+        color: var(--schemes-background-on-background, #131313);
+        text-align: left;
+      }
+    }
+  }
+}
+
+// Error 样式
+.i-snackbar-error {
+  .ant-message-notice-content {
+    border-radius: var(--radius-large, 12px) !important;
+    background: var(--schemes-error-on-error, #ffebe6) !important;
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.08) !important;
+    padding: 16px !important;
+    min-width: 240px !important;
+    max-width: 720px !important;
+
+    .ant-message-custom-content {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 8px;
+
+      .i-snackbar-icon-container {
+        display: flex;
+        align-items: flex-start;
+        align-self: stretch;
+      }
+
+      > span:last-child {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        .Body-Standard-Medium();
+        color: var(--schemes-background-on-background, #131313);
+        text-align: left;
+      }
+    }
+  }
+}
+
+// Loading 样式
+.i-snackbar-loading {
+  .ant-message-notice-content {
+    border-radius: var(--radius-large, 12px) !important;
+    background: var(--schemes-neutral-neutral-1, #f9fbfc) !important;
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.08) !important;
+    padding: 16px !important;
+    min-width: 240px !important;
+    max-width: 720px !important;
+
+    .ant-message-custom-content {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 8px;
+
+      // loading 图标旋转动画
+      .i-snackbar-icon-container {
+        display: flex;
+        align-items: flex-start;
+        align-self: stretch;
+        animation: snackbar-spin 1s linear infinite;
+      }
+
+      > span:last-child {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        .Body-Standard-Medium();
+        color: var(--schemes-background-on-background, #131313);
+        text-align: left;
+      }
+    }
+  }
+}
+
+@keyframes snackbar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

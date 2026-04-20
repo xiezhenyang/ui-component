@@ -1,0 +1,55 @@
+@import '@/styles/typography.less';
+
+.customModalStyle {
+  :global {
+    .ant-modal-content {
+      padding: 0;
+      border-radius: var(--radius-2xl);
+      width: 529px;
+    }
+  }
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 40px 24px 24px;
+
+  .closeIcon {
+    position: absolute;
+    top: 24px;
+    right: 29px;
+    cursor: pointer;
+    font-size: 24px;
+    color: var(--schemes-background-on-background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .titleText {
+    color: var(--schemes-background-on-background, #131313);
+    text-align: center;
+    .Headline-H6-Bold();
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+
+  .contentText {
+    color: var(--schemes-background-on-background, #131313);
+    text-align: center;
+    .Body-Standard-Regular();
+  }
+
+  .btn {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 16px;
+    padding-top: 20px;
+  }
+}

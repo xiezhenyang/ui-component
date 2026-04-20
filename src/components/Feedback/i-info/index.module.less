@@ -1,0 +1,50 @@
+@import '@/styles/common.less';
+@import '@/styles/typography.less';
+
+// 基础样式
+.iInfo {
+  padding: 12px;
+  border-radius: var(--radius-regular, 10px);
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+
+  .iconContainer {
+    display: flex;
+    align-items: flex-start;
+    align-self: stretch;
+
+    .icon {
+      font-size: 20px;
+    }
+  }
+
+  .content {
+    flex: 1;
+    .Body-Small-Regular();
+    color: var(--schemes-background-on-background, #131313);
+    text-align: left;
+  }
+}
+
+// Warning 样式（橙色背景）
+.iInfo-warning {
+  background: var(--schemes-warning-on-warning);
+}
+
+// Info 样式（灰色背景）
+.iInfo-info {
+  background: var(--schemes-neutral-neutral-2);
+}
+
+// Error 样式（红色背景）
+.iInfo-error {
+  background: var(--schemes-error-on-error);
+}
+
+// Success 样式（蓝色背景）
+.iInfo-success {
+  background: var(--schemes-blue-on-blue);
+}

@@ -1,0 +1,94 @@
+@import '@/styles/common.less';
+@import '@/styles/typography.less';
+
+.wrapper {
+  position: relative;
+  width: 100%;
+
+  .requireSvgIcon {
+    font-size: 5px;
+    color: var(--schemes-error-error);
+  }
+
+  .requireIcon {
+    position: absolute;
+    z-index: 10;
+    top: -5px;
+    left: 12px;
+    background: var(--schemes-background-background);
+    padding: 2px;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+  }
+
+  &.disabled {
+    .requireIcon {
+      background: linear-gradient(
+        to bottom,
+        var(--schemes-background-background),
+        var(--schemes-neutral-neutral-1)
+      );
+    }
+  }
+
+  .label {
+    .Body-Standard-Regular();
+    position: absolute;
+    z-index: 10;
+    top: 10px;
+    left: 12px;
+    padding: 0 4px;
+    background: transparent;
+    color: var(--schemes-background-on-background);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    opacity: 0;
+    transition: all 0.2s ease;
+    transform-origin: left top;
+  }
+
+  &.active .label {
+    opacity: 1;
+    top: -10px;
+    transform: scale(0.85);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      #ffffff 35%,
+      #ffffff 65%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    pointer-events: auto; // 激活状态下允许鼠标事件，用于 tooltip 交互
+
+    &.sizeRegular {
+      top: -6px;
+    }
+
+    &.sizeLarge {
+      top: -9px;
+    }
+  }
+
+  &.disabled.active .label {
+    background: linear-gradient(
+      to bottom,
+      var(--schemes-background-background),
+      var(--schemes-neutral-neutral-1)
+    );
+  }
+
+  // Regular 尺寸 (44px 高度)
+  .sizeRegular {
+    color: var(--schemes-background-on-background, #131313);
+    .Body-Small-Regular();
+  }
+
+  // Large 尺寸 (56px 高度)
+  .sizeLarge {
+    color: var(--schemes-background-on-background, #131313);
+    .Body-Standard-Regular();
+  }
+}
